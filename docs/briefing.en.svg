@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="606" viewBox="0 0 1060 606" role="img" aria-labelledby="title desc">
+<title id="title">Agent Team · Three roles, one briefing</title>
+<desc id="desc">Three peers collect evidence. The department merges, checks and saves one issue. One channel delivers it. Follow-ups use the delivered snapshot.</desc>
+<style>
+text {font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.code {font-family: "SFMono-Regular",Consolas,monospace}
+</style>
+<rect x="1" y="1" width="1058" height="604" rx="22" fill="#f5f8f5" stroke="#ceddda" stroke-width="1.5"/>
+<rect x="36" y="32" width="46" height="46" rx="13" fill="#102c39" stroke="none" stroke-width="1.5"/>
+<path d="M48 47H51Q55 47 58 55T65 63H70M48 63H51Q55 63 58 55T65 47H70" fill="none" stroke="#87f0c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="70" cy="47" r="3.5" fill="#87f0c4"/>
+<circle cx="70" cy="63" r="3.5" fill="#87f0c4"/>
+<text x="98" y="65" font-size="31" font-weight="750" fill="#102c39" class="">Agent Team</text>
+<text x="312" y="64" font-size="28" font-weight="650" fill="#102c39" class="">Three roles, one briefing</text>
+<rect x="820" y="35" width="204" height="40" rx="20" fill="#d9f3e7" stroke="none" stroke-width="1.5"/>
+<circle cx="844" cy="55" r="5" fill="#006d61"/>
+<text x="869" y="62" font-size="15" font-weight="650" fill="#006d61" class="">Example · 08:00</text>
+<path d="M36 103H1024" fill="none" stroke="#ceddda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="36" y="146" font-size="18" font-weight="600" fill="#006d61" class="code">01</text>
+<text x="75" y="146" font-size="22" font-weight="680" fill="#102c39" class="">Collect</text>
+<text x="384" y="146" font-size="18" font-weight="600" fill="#006d61" class="code">02</text>
+<text x="423" y="146" font-size="22" font-weight="680" fill="#102c39" class="">Review together</text>
+<text x="767" y="146" font-size="18" font-weight="600" fill="#006d61" class="code">03</text>
+<text x="806" y="146" font-size="22" font-weight="680" fill="#102c39" class="">Pick one channel</text>
+<path d="M294 211H318Q334 211 334 227V389Q334 405 318 405H294M294 308H377M369 300L377 308L369 316" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="334" cy="308" r="5" fill="#006d61"/>
+<path d="M677 308H721V235Q721 228 728 228H759M751 220L759 228L751 236M721 308V378Q721 385 728 385H759M751 377L759 385L751 393" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="721" cy="308" r="5" fill="#006d61"/>
+<rect x="36" y="170" width="258" height="82" rx="13" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<text x="103" y="204" font-size="22" font-weight="680" fill="#102c39" class="">X</text>
+<text x="103" y="230" font-size="16" font-weight="450" fill="#475f6b" class="">Rank by engagement</text>
+<rect x="36" y="267" width="258" height="82" rx="13" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<text x="103" y="301" font-size="22" font-weight="680" fill="#102c39" class="">YouTube</text>
+<text x="103" y="327" font-size="16" font-weight="450" fill="#475f6b" class="">Rank by views</text>
+<rect x="36" y="364" width="258" height="82" rx="13" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<text x="103" y="398" font-size="22" font-weight="680" fill="#102c39" class="">Substack</text>
+<text x="103" y="424" font-size="16" font-weight="450" fill="#475f6b" class="">Sort by publish date</text>
+<rect x="52" y="193" width="36" height="36" rx="10" fill="#102c39" stroke="none" stroke-width="1.5"/>
+<path d="M61 202H66L79 220H74ZM78 202L62 220" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="52" y="295" width="36" height="26" rx="8" fill="#e83b40" stroke="none" stroke-width="1.5"/>
+<path d="M67 301L78 308L67 315Z" fill="white"/>
+<path d="M55 399H85V422L70 414L55 422Z" fill="#ec671e"/>
+<path d="M55 389H85M55 394H85" fill="none" stroke="#ec671e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="384" y="170" width="293" height="276" rx="16" fill="#102c39" stroke="none" stroke-width="1.5"/>
+<text x="409" y="210" font-size="25" font-weight="680" fill="white" class="">Briefing team</text>
+<path d="M410 230H651" fill="none" stroke="#365362" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M411 260l5 5 10 -12" fill="none" stroke="#87f0c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="439" y="266" font-size="18" font-weight="500" fill="#f6fffe" class="">Merge related stories</text>
+<path d="M411 305l5 5 10 -12" fill="none" stroke="#87f0c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="439" y="311" font-size="18" font-weight="500" fill="#f6fffe" class="">Check figures and links</text>
+<path d="M411 350l5 5 10 -12" fill="none" stroke="#87f0c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="439" y="356" font-size="18" font-weight="500" fill="#f6fffe" class="">Save the issue snapshot</text>
+<rect x="408" y="386" width="245" height="40" rx="9" fill="#214854" stroke="none" stroke-width="1.5"/>
+<text x="424" y="413" font-size="19" font-weight="650" fill="#87f0c4" class="">One verified issue</text>
+<rect x="767" y="170" width="257" height="119" rx="14" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<text x="787" y="205" font-size="22" font-weight="700" fill="#102c39" class="">Feishu</text>
+<text x="920" y="204" font-size="17" font-weight="600" fill="#006d61" class="code">$feishu</text>
+<text x="787" y="240" font-size="17" font-weight="500" fill="#475f6b" class="">Collapsible digest</text>
+<path d="M788 262h94 m10 0h47" fill="none" stroke="#c7ded7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="995" cy="261" r="10" fill="#d9f3e7"/>
+<path d="M990 261l3 3 6 -7" fill="none" stroke="#006d61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="767" y="327" width="257" height="119" rx="14" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<text x="787" y="362" font-size="22" font-weight="700" fill="#102c39" class="">WeCom</text>
+<text x="920" y="361" font-size="17" font-weight="600" fill="#006d61" class="code">$wecom</text>
+<text x="787" y="397" font-size="17" font-weight="500" fill="#475f6b" class="">Preview + numbered text</text>
+<path d="M788 419h94 m10 0h47" fill="none" stroke="#c7ded7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="995" cy="418" r="10" fill="#d9f3e7"/>
+<path d="M990 418l3 3 6 -7" fill="none" stroke="#006d61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M896 452V483Q896 492 887 492H530V454" fill="none" stroke="#006d61" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M523 461L530 453L537 461" fill="none" stroke="#006d61" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="588" y="474" width="246" height="34" rx="0" fill="#f5f8f5" stroke="none" stroke-width="1.5"/>
+<text x="618" y="498" font-size="18" font-weight="550" fill="#006d61" class="">Q&amp;A on the sent issue</text>
+<path d="M36 523H1024" fill="none" stroke="#ceddda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="36" y="569" font-size="19" font-weight="650" fill="#006d61" class="code">$new-agent</text>
+<text x="174" y="569" font-size="19" font-weight="550" fill="#102c39" class="">Set up and test each role</text>
+<path d="M505 547V578" fill="none" stroke="#ceddda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="538" y="569" font-size="19" font-weight="650" fill="#006d61" class="code">$boss</text>
+<text x="620" y="569" font-size="19" font-weight="550" fill="#102c39" class="">Coordinate approved departments</text>
+</svg>

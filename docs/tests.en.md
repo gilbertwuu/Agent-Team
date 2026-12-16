@@ -1,0 +1,73 @@
+# Field observations and reproducible tests
+
+[English home](../README.en.md) · [简体中文](tests.md) · [Setup](setup.en.md)
+
+The field observations describe configured projects. The public repository provides the plugin, synthetic fixtures and a local benchmark. Production collectors, accounts, raw conversations and private acceptance records are excluded.
+
+## Can three roles deliver together?
+
+In one local briefing trial, three separate sessions submitted work. A program combined all three submissions and a coordinating session reviewed the result. The figures below summarize one batch with identifying details removed.
+
+| Check | Observation |
+| --- | --- |
+| Independent assessment | The video and newsletter roles each scored 10/10 on blind tests. They also passed 30 and 29 offline checks respectively. |
+| Division of work | Three collection processes covered 8 social accounts, 6 video channels and 2 newsletters. Collection took about 15 seconds. All three processes overlapped for 1.58 seconds. Model concurrency was not measured. |
+| Review and traceability | All 14 entries were traceable, comprising 8 topics, 5 videos and 1 article. The original role's top eight matched its standalone run on order, values, titles, summaries and links. |
+| Deduplication | The live batch had no confirmed cross-platform duplicate. Replaying a historical interview merged its video and article into one item with both links. |
+| Recovery exercises | Removing the social, video or newsletter role in isolation left 6, 9 or 13 entries with an explicit gap. Removing all three blocked output. Recovery saved a separate 14-entry issue, retained the partial draft and created no extra copy on rerun. |
+| Timing | About 145 seconds from collection cutoff to first local draft, including initial setup. The session initiated the run. Live delivery was excluded. Exact model usage was unavailable. |
+
+One useful failure came from the video role. It passed the written assessment but its first independent run left an incomplete source identity record and repeated punctuation. After correction, a fresh session ran again. This is why the workflow tests knowledge, independent execution and joint delivery separately.
+
+<a id="comparison"></a>
+
+## Compare one agent with a team
+
+Give both runs the same material, cutoff, tools and acceptance criteria. Evaluate outputs blind against the same rubric. Record elapsed time to acceptance, omissions, incorrect merges, traceable sources, revisions, minutes of human intervention and any available model usage. Repeat with tasks of varying difficulty and keep failures. Preserving one role's ranking alone cannot establish time savings.
+
+## How long did live replies take?
+
+Two separate Feishu trials each started with one live question. The local receiver then stopped, a contextual follow-up arrived, and the worker recovered it from chat history after resuming. Timing runs from the question to Feishu creating the reply, including the wait for recovery.
+
+| Project | Live | Recovered | Check |
+| --- | ---: | ---: | --- |
+| Multi-source briefing | 19.6 s | 22.7 s | Identified two previously discussed videos, computed the view difference and returned both links. No duplicate after rescanning. |
+| Analytics review | 20.8 s | 51.8 s | Resolved the previous subject, computed its share and flagged missing evidence. |
+
+Each of the four questions received one reply. These short interruptions do not measure device display latency, extended shutdowns, uptime or live WeCom performance. Local tests never invoke these private conversations.
+
+## Reproduce local timings
+
+From the repository root, run the following command. It needs no network, account or messaging access. It prints the results and removes its temporary workspace.
+
+```sh
+python3 -B tools/benchmark.py
+```
+
+[Script](../tools/benchmark.py) · [Raw samples](benchmark.json) · [Plugin under test, v1.7.0](https://github.com/gilbertwuu/Agent-Team/tree/v1.7.0/plugins/agent-team)
+
+The test machine ran macOS 26.7.2 on an Apple M5 Pro with Python 3.14.0 and Node.js 22.23.2. The four commands run in rotating order for three warm-up rounds followed by 30 measured rounds. Each invocation starts a fresh process. Timing includes startup, input reads, computation and capturing stdout. Workspace creation, validation and statistics are outside the timer. The median averages sorted samples 15 and 16. Nearest-rank P95 uses sample 29.
+
+| Key | Fixture and validation | Median | P95 |
+| --- | --- | ---: | ---: |
+| `layout` | 1 department, 3 roles, passing check with all names | 49.72 ms | 50.37 ms |
+| `digest` | 3 panels, only the first expanded | 30.81 ms | 31.40 ms |
+| `report` | 5 analytics sections | 30.38 ms | 31.20 ms |
+| `wecom` | 2 items, 2 links, 2 message parts | 32.26 ms | 35.27 ms |
+
+These small fixtures do not measure model inference, network operations, end-to-end report generation or throughput at scale. Results vary with versions and system load.
+
+## Reproduce functional checks
+
+```sh
+S="$PWD/plugins/agent-team/skills"
+python3 -B "$S/feishu/scripts/test_cards.py"
+for suite in cloud watch failover recovery; do
+  node "$S/feishu/scripts/test-$suite.mjs" || break
+done
+node "$S/wecom/scripts/preview.mjs"
+node "$S/wecom/scripts/test-production.mjs"
+node "$S/wecom/assets/cloud/check.mjs"
+```
+
+All 7 Feishu Python tests and 4 Node suites passed, covering layout order, invalid images, size limits, authorization, duplicate events, recovery and concurrent claims. Without Pillow the image-processing test is skipped. The WeCom preview, simulated production workflow and mock cloud check passed. An isolated copy following the [setup guide](setup.en.md#wecom) passed another 12 Node tests and 3 Python tests. These simulations use no live bot.

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="676" viewBox="0 0 1060 676" role="img" aria-labelledby="title desc">
+<title id="title">Agent Team · How roles work together</title>
+<desc id="desc">Roles work toward one goal. The team reviews contributions and returns incomplete work for revision before delivery.</desc>
+<style>
+text {font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.code {font-family: "SFMono-Regular",Consolas,monospace}
+</style>
+<rect x="1" y="1" width="1058" height="674" rx="22" fill="#f5f8f5" stroke="#ceddda" stroke-width="1.5"/>
+<rect x="36" y="32" width="46" height="46" rx="13" fill="#102c39" stroke="none" stroke-width="1.5"/>
+<path d="M48 47H51Q55 47 58 55T65 63H70M48 63H51Q55 63 58 55T65 47H70" fill="none" stroke="#87f0c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="70" cy="47" r="3.5" fill="#87f0c4"/>
+<circle cx="70" cy="63" r="3.5" fill="#87f0c4"/>
+<text x="98" y="65" font-size="31" font-weight="750" fill="#102c39" class="">Agent Team</text>
+<text x="309" y="63" font-size="27" font-weight="650" fill="#102c39" class="">Multiple AI agents, one shared goal</text>
+<rect x="36" y="104" width="988" height="88" rx="16" fill="#102c39" stroke="none" stroke-width="1.5"/>
+<circle cx="84" cy="148" r="21" fill="#87f0c4"/>
+<circle cx="84" cy="148" r="17" fill="#102c39"/>
+<circle cx="84" cy="148" r="11" fill="#87f0c4"/>
+<circle cx="84" cy="148" r="7" fill="#102c39"/>
+<circle cx="84" cy="148" r="3" fill="#87f0c4"/>
+<path d="M84 148l20 -20m-1 0v8m0 -8h-8" fill="none" stroke="#87f0c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="128" y="157" font-size="26" font-weight="700" fill="white" class="">Shared goal</text>
+<path d="M310 126V170" fill="none" stroke="#54717b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="341" y="156" font-size="20" font-weight="550" fill="#e1f9f1" class="">Agree on the outcome, what counts as done and who can approve it.</text>
+<path d="M250 192V211H68Q48 211 48 231V362Q48 378 64 378H82M48 266H82" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M74 259L82 266L74 273M74 371L82 378L74 385" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="91" y="224" width="371" height="91" rx="16" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<circle cx="126" cy="269" r="20" fill="#d9f3e7"/>
+<text x="119" y="276" font-size="20" font-weight="750" fill="#006d61" class="">A</text>
+<text x="163" y="260" font-size="21" font-weight="680" fill="#102c39" class="">Agent A  ·  Research</text>
+<text x="163" y="291" font-size="17" font-weight="500" fill="#475f6b" class="">Trace user problems to interviews</text>
+<rect x="91" y="337" width="371" height="91" rx="16" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<circle cx="126" cy="382" r="20" fill="#e7edff"/>
+<text x="119" y="389" font-size="20" font-weight="750" fill="#3857a3" class="">B</text>
+<text x="163" y="373" font-size="21" font-weight="680" fill="#102c39" class="">Agent B  ·  Analysis</text>
+<text x="163" y="404" font-size="17" font-weight="500" fill="#475f6b" class="">Compare drop-off rates by cohort</text>
+<path d="M462 268H542Q558 268 558 284V365Q558 382 542 382H462M558 325H645M637 318L645 325L637 332" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="558" cy="325" r="5" fill="#006d61"/>
+<text x="489" y="254" font-size="17" font-weight="600" fill="#006d61" class="">User needs</text>
+<text x="489" y="409" font-size="17" font-weight="600" fill="#006d61" class="">Evidence</text>
+<rect x="653" y="224" width="371" height="204" rx="16" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<circle cx="691" cy="264" r="20" fill="#ffebd9"/>
+<text x="684" y="271" font-size="20" font-weight="750" fill="#874823" class="">C</text>
+<text x="729" y="272" font-size="22" font-weight="680" fill="#102c39" class="">Agent C  ·  Design</text>
+<text x="678" y="321" font-size="20" font-weight="550" fill="#102c39" class="">Combine both sets of findings</text>
+<text x="678" y="352" font-size="18" font-weight="500" fill="#475f6b" class="">Explain trade-offs and assumptions</text>
+<rect x="677" y="370" width="323" height="39" rx="9" fill="#f4f6f4" stroke="none" stroke-width="1.5"/>
+<text x="696" y="396" font-size="17" font-weight="650" fill="#006d61" class="">Prototype and test plan</text>
+<path d="M835 428V455" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M828 447l7 8 7 -8" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="114" y="464" width="832" height="86" rx="16" fill="#d9f3e7" stroke="#b5dfcf" stroke-width="1.5"/>
+<circle cx="158" cy="507" r="20" fill="#006d61"/>
+<path d="M148 507l7 7 13 -15" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="194" y="515" font-size="24" font-weight="690" fill="#006d61" class="">Team review</text>
+<path d="M375 487V527" fill="none" stroke="#acd4c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="400" y="514" font-size="20" font-weight="550" fill="#102c39" class="">Combine the work and check the original criteria.</text>
+<path d="M114 507H61Q46 507 46 492V408" fill="none" stroke="#006d61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M39 416L46 408L53 416" fill="none" stroke="#006d61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="65" y="454" font-size="17" font-weight="650" fill="#006d61" class="">Revise</text>
+<path d="M530 550V574" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M523 566l7 8 7 -8" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="36" y="582" width="988" height="65" rx="14" fill="white" stroke="#ceddda" stroke-width="1.5"/>
+<text x="58" y="622" font-size="21" font-weight="700" fill="#102c39" class="">Output</text>
+<text x="153" y="622" font-size="19" font-weight="500" fill="#475f6b" class="">Plan, script, report, code…</text>
+<path d="M482 614H531M524 607L531 614L524 621" fill="none" stroke="#006d61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="570" y="622" font-size="21" font-weight="700" fill="#102c39" class="">Delivery</text>
+<text x="686" y="622" font-size="19" font-weight="500" fill="#475f6b" class="">Local files, Feishu, WeCom…</text>
+</svg>
