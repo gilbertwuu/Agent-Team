@@ -1,0 +1,1 @@
+{"name":"agent-team-wecom","private":true,"type":"module","scripts":{"test":"node --test channel.test.mjs"},"dependencies":{"@wecom/aibot-node-sdk":"1.0.7"}}

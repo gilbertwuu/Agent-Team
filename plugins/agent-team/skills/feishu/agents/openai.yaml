@@ -1,0 +1,4 @@
+interface:
+  default_prompt: 帮我为 AI 员工接入飞书
+  display_name: feishu
+  short_description: 生成图文晨报或复盘卡，核验飞书交付、追问、补收与续期

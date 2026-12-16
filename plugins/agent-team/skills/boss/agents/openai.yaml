@@ -1,0 +1,4 @@
+interface:
+  default_prompt: 帮我查看团队工作进度
+  display_name: boss
+  short_description: 管理 AI 团队

@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict'
+import {inspect,notice} from '../assets/offline/watch.mjs'
+const ok={private:true,authorized:true,taskId:'main',expectedId:'main',primaryRecent:true,heartbeat:true,scanOK:true,subscription:true,noticeAuthorized:true,available:true}
+const decide=diff=>inspect({...ok,...diff})
+assert.equal(decide({expiredTrial:true}),'healthy')
+assert.equal(decide({subscription:false}),'escalate')
+assert.equal(decide({scanOK:false}),'recover-and-check')
+assert.equal(decide({primaryRecent:false,retried:true}),'temporary-only')
+assert.equal(decide({primaryRecent:false,retried:true,previousGap:true}),'escalate')
+assert.equal(decide({heartbeat:false,retried:true}),'escalate')
+const pause={paused:true,canResume:true,noNewerChanges:true,provenOldTrialError:true}
+assert.equal(decide(pause),'resume-once-and-verify')
+for(const diff of [{retried:true},{noNewerChanges:false},{provenOldTrialError:false},{canResume:false}])
+  assert.equal(decide({...pause,...diff}),'escalate')
+for(const diff of [{private:false},{authorized:false},{operatorStop:true},{taskId:'test'}])
+  assert.equal(decide({...pause,...diff}),'stop')
+assert.equal(notice(ok,'healthy'),'silent')
+assert.equal(notice(ok,'escalate'),'claim-before-send')
+assert.equal(notice({...ok,attempted:true},'escalate'),'reconcile-first')
+assert.equal(notice({...ok,receipt:true},'escalate'),'suppress')
+assert.equal(notice({...ok,noticeAuthorized:false},'escalate'),'record-for-owner')
+assert.equal(decide({backlog:true,retried:true}),'escalate')
+assert.equal(decide({scanOK:false,retried:true}),'escalate')
+assert.equal(notice({...ok,available:false},'escalate'),'record-for-owner')
+assert.equal(notice(ok,'temporary-only'),'silent')
+console.log('PASS authorization, recovery, manual stop and incident alert decisions')

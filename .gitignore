@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.sqlite*
+*.db
+.wecom-state/
+departments/
+运行记录/

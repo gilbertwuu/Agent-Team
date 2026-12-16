@@ -1,0 +1,9 @@
+{
+  "bot":"演示助手",
+  "issue":"demo-001",
+  "title":"跨部门协作简报 · 离线演示",
+  "parts":[
+    [{"id":"A1","title":"反馈","body":"本期收集 6 份反馈，仅限参与试用的用户。","urls":["https://example.org/a"]}],
+    [{"id":"B1","title":"交付","body":"本期交付 3 项，未统计节约工时。","urls":["https://example.org/b"]}]
+  ]
+}

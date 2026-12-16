@@ -1,0 +1,4 @@
+interface:
+  default_prompt: new agent
+  display_name: new-agent
+  short_description: 创建 AI 员工
