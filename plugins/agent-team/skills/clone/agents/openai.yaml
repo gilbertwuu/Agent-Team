@@ -1,0 +1,6 @@
+interface:
+  display_name: "clone · 岗位扩编"
+  short_description: "按共同业务目标增加平级岗位，复用已验证能力并检查协作交付。"
+  default_prompt: "$agent-team:clone 保留原岗位，新增一位平级分析员工，先核对可复用能力。"
+policy:
+  allow_implicit_invocation: false

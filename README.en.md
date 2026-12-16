@@ -1,6 +1,6 @@
 # Agent Team
 
-[简体中文](README.md) · **English**　 |　[Download](https://github.com/gilbertwuu/Agent-Team/releases/tag/v1.7.0) · [Setup](docs/setup.en.md) · [Tests and benchmarks](docs/tests.en.md) · [Source](plugins/agent-team/skills)
+[简体中文](README.md) · **English**　 |　[Download](dist/agent-team-1.8.0.zip) · [Setup](docs/setup.en.md) · [Tests and benchmarks](docs/tests.en.md) · [Source](plugins/agent-team/skills)
 
 **Give several AI agents one goal. Divide the work, pass results between roles, and review the combined output against the original brief.** Agent Team is a Codex plugin. Start with one role, capture what works and add peers when the job calls for different responsibilities.
 
@@ -43,35 +43,99 @@ codex plugin marketplace add gilbertwuu/Agent-Team
 codex plugin add agent-team@gilbertwuu
 ```
 
-Alternatively, unpack [agent-team-1.7.0.zip](https://github.com/gilbertwuu/Agent-Team/releases/download/v1.7.0/agent-team-1.7.0.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
+Alternatively, unpack [agent-team-1.8.0.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.8.0.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
 
 Try this in a new conversation.
 
-> Use $new-agent to set up a user researcher for an onboarding redesign. I'll provide three anonymized interviews. First agree on what a good draft looks like. Draft locally in English, cite each finding and separate hypotheses. No browsing, scheduling or sending.
+> Use $agent-team:new-agent to set up a user researcher for an onboarding redesign. I'll provide three anonymized interviews. First agree on what a good draft looks like. Draft locally in English, cite each finding and separate hypotheses. No browsing, scheduling or sending.
 
 **How do you judge the first draft?** Have two interviewees describe the same obstacle and a third disagree. Check that the draft combines the duplicate finding, keeps all three references and preserves the dissent. Assess the role on new material before adding analysis and design.
 
-## Four entry points
+## Three layers, 11 independent skills
 
-| Skill | Use it for | Example request |
+| Layer | Skills | Purpose |
 | --- | --- | --- |
-| [`$new-agent`](plugins/agent-team/skills/new-agent/SKILL.md) | Setting up, training, resuming or adding roles | Add an analyst as a peer. Define what each role hands over and who checks it. |
-| [`$feishu`](plugins/agent-team/skills/feishu/SKILL.md) | Feishu digests, reports and follow-ups | Preview a collapsible sample with the source image above each headline. |
-| [`$wecom`](plugins/agent-team/skills/wecom/SKILL.md) | Private WeCom delivery | Preview a numbered briefing and list what's missing for a live trial. |
-| [`$boss`](plugins/agent-team/skills/boss/SKILL.md) | Progress checks and cross-team reviews | Use the handoff records to list deliveries, blockers and decisions waiting for me. |
+| User entry points | `new-agent` · `boss` | Start a job, resume it or review progress |
+| Building and managing roles | `sharpen` · `equip` · `guard` · `schedule` · `clone` · `org` · `chief` | Define and assess a role, add peers, coordinate departments |
+| Optional delivery channels | `feishu` · `wecom` | Verify recipients, follow-ups and recovery |
 
-## From one role to several departments
+Start by typing **`new agent`**. You can also invoke any skill directly. The examples use the fully qualified names shown by Codex after installation. Type `$` to select a skill. When using the unpacked files, ask your assistant to read the `SKILL.md` linked in each heading. Keep the whole package together for shared instructions.
 
-| Stage | What to verify before moving on |
-| --- | --- |
-| [0 · Define the job](plugins/agent-team/skills/new-agent/references/sharpen.md) | Agree on the reader, allowed inputs and acceptance criteria. |
-| [1 · Run a sample](plugins/agent-team/skills/new-agent/references/equip.md) | Process an authorized sample from collection through review and agreed delivery. |
-| [2 · Train and assess](plugins/agent-team/skills/new-agent/references/guard.md) | Reject a bad draft and accept a good one. Score at least 9/10 on a blind test, then run independently in a fresh session. |
-| [3 · Go live](plugins/agent-team/skills/new-agent/references/schedule.md) | Authorize one scheduled trial, verify receipt and message count, then decide whether to enable recurrence. |
-| [4 · Add peers](plugins/agent-team/skills/new-agent/references/clone.md) | A second independent role sharing the same goal forms a department. Assess each new role and test the combined delivery. |
-| [5 · Coordinate departments](plugins/agent-team/skills/new-agent/references/org.md) | At least two independent departments, each with two or more roles, must pass delivery checks before a cross-team trial. |
+**The [handoff record](plugins/agent-team/skills/new-agent/references/workflow.md) keeps the work connected.** Suppose the sample passes on Monday and you use `guard` directly on Tuesday. When you resume the researcher on Wednesday, the entry point checks the evidence. If the fresh-session test is missing, it picks up there. Once all three checks pass, it asks about going live. Previewing a card never marks a role live.
 
-A solo role can stop at stage 3. Reuse working methods while keeping credentials, scores, private data and schedules separate.
+### Layer 1 · User entry points
+
+#### [new-agent · Create or resume](plugins/agent-team/skills/new-agent/SKILL.md)
+
+Selects the next step from the project, role and handoff. In an empty conversation, `new agent` asks what to delegate. If this conversation has one clear unfinished setup, the same phrase resumes it. Resuming starts with the earliest missing requirement. A request to replicate a proven role leads to `clone`. You control each transition.
+
+> $agent-team:new-agent Resume the product research role. Read the handoff, show what passed and identify the next check.
+
+#### [boss · Check progress](plugins/agent-team/skills/boss/SKILL.md)
+
+Uses existing records to identify deliveries, blockers, owners and pending decisions. Works for a single role too. Delegates cross-department reporting to `chief` only after organizational acceptance. A status check creates no roles, schedules or messages.
+
+> $agent-team:boss What was delivered today? Where is evidence missing? List the decisions I need to make, with a reference for each.
+
+### Layer 2 · Building and managing roles
+
+#### [sharpen · 0 Define the job](plugins/agent-team/skills/sharpen/SKILL.md)
+
+Use this when the request is still vague. Agree on the reader, sources, permitted actions, output and acceptance criteria one decision at a time. The result is a small trial brief in the conversation. No business folders or accounts are set up here.
+
+> $agent-team:sharpen I want to understand where new users drop off. Help me decide what evidence to gather and how to judge a good analysis.
+
+#### [equip · 1 Run a sample](plugins/agent-team/skills/equip/SKILL.md)
+
+Use the agreed brief and authorized inputs to check source access, reproducible calculations and whether the recipient can open the result. Record a draft, evidence, runtime requirements and gaps. If automation matters, verify a separate one-time trigger.
+
+> $agent-team:equip Use the three anonymized interviews I supplied. Make a local list of issues, cite each finding and flag missing evidence.
+
+#### [guard · 2 Train and assess](plugins/agent-team/skills/guard/SKILL.md)
+
+Turn the validated workflow into role instructions. Check rejection of a flawed draft and acceptance of a good one. A blind assessment uses five positive and five negative examples with a 9/10 threshold. A fresh session must also deliver independently. Record any missing check.
+
+> $agent-team:guard Check whether a draft that omits counterexamples gets rejected. Prepare a blind test and keep its answer key separate.
+
+#### [schedule · 3 Go live](plugins/agent-team/skills/schedule/SKILL.md)
+
+Check trial and assessment records. Distinguish start time from delivery time. For scheduled work, authorize a one-time run, check the output, count, receipts and recovery plan, then decide separately on recurrence. Manual work can stop after verifying the entry point.
+
+> $agent-team:schedule Review readiness to deliver by 10 a.m. every Friday. List missing checks without creating a schedule.
+
+#### [clone · 4 Add peers](plugins/agent-team/skills/clone/SKILL.md)
+
+Review a proven role's handoff to identify reusable methods and new work. A second independent role with the same goal forms a department. Assess each peer, then test handoffs, missing submissions and recovery together. Credentials, prior scores, private data and schedules stay with the original project.
+
+> $agent-team:clone Keep Research. Add Analysis and Design as peers. Design should wait for both inputs. Deliver one proposal for the department.
+
+#### [org · 5 Set up coordination](plugins/agent-team/skills/org/SKILL.md)
+
+Check for at least two independent departments, each with two or more independent roles and verified deliveries. Define the management scope, departmental entry points and output locations. Rehearse reporting, quality checks and approvals in isolation. If prerequisites are missing, report gaps before registering a live scope.
+
+> $agent-team:org Check whether Product and Content qualify for joint coordination. Cite the acceptance records. Read only.
+
+#### [chief · Daily coordination](plugins/agent-team/skills/chief/SKILL.md)
+
+After organizational acceptance, review current deliveries from registered departments. Produce a one-minute briefing, cross-team implications and up to three decisions within the 1,000-character brief limit. Flag missing submissions and verify execution separately from decisions.
+
+> $agent-team:chief How would this week's redesign affect next week's video plan? Write a local brief and leave the schedule untouched.
+
+### Layer 3 · Optional delivery channels
+
+#### [feishu · Feishu](plugins/agent-team/skills/feishu/SKILL.md)
+
+Build a collapsible digest with 16:9 images above headlines or a five-section analytics card with an optional PDF from the same snapshot. Configure group notifications, private chat, Q&A, history recovery and approvals separately. Preview locally before checking binding, permissions and receipt. Live replies while your computer is off require an independent online runtime.
+
+> $agent-team:feishu Preview a collapsible digest. Put original screenshots above the matching headlines and retain source links. Do not send.
+
+#### [wecom · WeCom](plugins/agent-team/skills/wecom/SKILL.md)
+
+Prepare a private briefing with an optional overview image and numbered text. Check identifiers, links, message size and the content hash. Test pairing, delivery, follow-ups and recovery separately. Messages never queued during a complete outage may be missing.
+
+> $agent-team:wecom Preview the two-part sample locally. Check links and part count, then list prerequisites for a live trial.
+
+**Direct invocation.** The seven workflow skills are selected explicitly or read by the entry points to avoid accidental activation. You can inspect any stage. Missing evidence still needs to be supplied. Live sends, production schedules and writes require appropriate authorization. See [setup](docs/setup.en.md) and [workflow tests](docs/tests.en.md#workflow).
 
 ## Day-to-day operations
 
@@ -92,6 +156,8 @@ A solo role can stop at stage 3. Reuse working methods while keeping credentials
 A local job must wait for its computer to come back online. For delivery or Q&A while it is off, set up an independent runtime and test authentication, renewal and reconnection. Model, platform and cloud usage depend on your account and configuration.
 
 ## Measured performance
+
+See [workflow checks](docs/tests.en.md#workflow) for v1.8.0 skill discovery and handoffs. The project trials and v1.7.0 timings below retain their original scope.
 
 **Teamwork in the field** · In one trial, three roles submitted work independently. All **14 entries** in the combined draft were traceable. The original role's top eight matched its standalone results. The first local draft took about **145 seconds**, including initial setup. Simulating a missing role produced a draft with a gap notice. Removing all three blocked publication. [Read the trial and its limits](docs/tests.en.md).
 

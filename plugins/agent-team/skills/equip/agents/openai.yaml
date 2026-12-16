@@ -1,0 +1,6 @@
+interface:
+  display_name: "equip · 样本试跑"
+  short_description: "为目标和试跑范围已经确认的岗位验证取数、处理、质检与交付。"
+  default_prompt: "$agent-team:equip 用我确认的样本试跑一次，先只在本地交稿。"
+policy:
+  allow_implicit_invocation: false

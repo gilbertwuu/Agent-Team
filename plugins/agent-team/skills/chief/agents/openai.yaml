@@ -1,0 +1,6 @@
+interface:
+  display_name: "chief · 日常统筹"
+  short_description: "在组织验收通过后，汇总运行部门的成果、风险、联动建议与待决事项。"
+  default_prompt: "$agent-team:chief 用已经验收的管理范围生成今天的本地汇总，不发送。"
+policy:
+  allow_implicit_invocation: false

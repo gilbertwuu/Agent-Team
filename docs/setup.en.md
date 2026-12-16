@@ -6,7 +6,7 @@ Start with a local draft. A team can deliver files without a bot. Enable schedul
 
 ## Installation and requirements
 
-- **Conversation.** Follow the [README](../README.en.md), open a new session and mention `$new-agent`. If unavailable, check `codex plugin --help`, the [marketplace](../.agents/plugins/marketplace.json) name `gilbertwuu` and the [plugin](../plugins/agent-team/plugin.json) name `agent-team`. A file-capable assistant can also read the unpacked skills directly.
+- **Conversation.** Follow the [README](../README.en.md), open a new session and mention `$agent-team:new-agent`. If unavailable, check `codex plugin --help`, the [marketplace](../.agents/plugins/marketplace.json) name `gilbertwuu` and the [plugin](../plugins/agent-team/plugin.json) name `agent-team`. A file-capable assistant can also read the unpacked skills directly.
 - **Examples.** Clone the repo and open its root in a macOS or Linux shell. Run the blocks below in order in **the same terminal**. With the release ZIP, start at the unpacked plugin root and replace the first line with `S="$PWD/skills"`. The repository's `tools/` and `docs/` are separate from the plugin ZIP.
 - **Dependencies.** Workspace management uses Python 3.9+. Text cards use the standard library. For image processing, install Pillow in an isolated environment with `python3 -m pip install Pillow`. The Node examples were tested with Node.js 22.23.2. Some need `node:sqlite`. Workspace creation alone requires no Node installation.
 - **Where settings live.** The manifest controls installation. Role instructions belong in your private project. Each card uses issue-specific JSON. Schedules, credentials and login sessions belong to the runtime. No global configuration file is required.
@@ -71,7 +71,7 @@ Work backwards from the decision. Adapt this brief to your own project.
 
 **Parallel or sequential.** Research and Analysis can run together if the host supports independent tasks. Queue conflicting access to shared accounts. Design waits for both inputs. With only one session, agree on sequential execution and record the actual mode. An existing role can coordinate review.
 
-**Expand an existing role.** Try “Use $new-agent to keep Research and add Analysis and Design as peers. Reuse the evidence format. Assess each role, then run a joint trial on the same inputs. Deliver locally.” Start unrelated work with a fresh brief. Use `$boss` for cross-department coordination once teams qualify.
+**Expand an existing role.** Try “Use $agent-team:new-agent to keep Research and add Analysis and Design as peers. Reuse the evidence format. Assess each role, then run a joint trial on the same inputs. Deliver locally.” Start unrelated work with a fresh brief. Use `$agent-team:boss` for cross-department coordination once teams qualify.
 
 Use `工作规范.md` for the goal, inputs, metrics, rejection rules, output example and prohibited actions. Keep the stage, entry point, evidence, gaps and recovery steps in `交接卡.md`. Check one bad draft and one good one. Test on five positive and five negative examples, keeping the answer key away from the session being tested.
 
@@ -123,7 +123,7 @@ These are examples from the [integration guide](../plugins/agent-team/skills/fei
 | [Read history](https://open.feishu.cn/document/server-docs/im-v1/message/list) | Authorize separately. A prior trial used `im:message:readonly`, which includes group access. Restrict queries to the bound private conversation within the approved interval. Report gaps when access is missing. |
 | [Approvals or writes](../plugins/agent-team/skills/feishu/references/cards-and-tasks.md) | Verify the decision maker, issue, action, receipt and permission to write. Test on a copy. Treat an offline button click as unconfirmed until recorded. |
 
-Start with “Use $feishu to check my bot settings. List missing configuration only. Do not send anything.” For a live trial, specify recipients, counts, expiry and rollback. Ask a question with a checkable answer, then a follow-up that depends on it. Match each reply to the original message and the issue snapshot.
+Start with “Use $agent-team:feishu to check my bot settings. List missing configuration only. Do not send anything.” For a live trial, specify recipients, counts, expiry and rollback. Ask a question with a checkable answer, then a follow-up that depends on it. Match each reply to the original message and the issue snapshot.
 
 <a id="wecom"></a>
 

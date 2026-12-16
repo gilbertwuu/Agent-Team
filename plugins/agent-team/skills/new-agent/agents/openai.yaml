@@ -1,4 +1,4 @@
 interface:
   default_prompt: new agent
   display_name: new-agent
-  short_description: 创建 AI 员工
+  short_description: 创建或接续 AI 员工，按交接证据调度各阶段

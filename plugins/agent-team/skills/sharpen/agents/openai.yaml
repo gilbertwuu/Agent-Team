@@ -1,0 +1,6 @@
+interface:
+  display_name: "sharpen · 明确需求"
+  short_description: "把模糊委托转成目标、来源、限制和可检验的样稿标准。仅用于需求澄清。"
+  default_prompt: "$agent-team:sharpen 帮我把视频选题研究的要求问清楚，先不建文件。"
+policy:
+  allow_implicit_invocation: false

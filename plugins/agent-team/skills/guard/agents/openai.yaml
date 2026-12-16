@@ -1,0 +1,6 @@
+interface:
+  display_name: "guard · 规范与考核"
+  short_description: "为经过试跑的员工建立工作规范、拦错检查、盲测与独立执行考核。"
+  default_prompt: "$agent-team:guard 核对上次试跑后，为这个岗位设计考核，答案与试卷分开。"
+policy:
+  allow_implicit_invocation: false

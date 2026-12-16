@@ -4,6 +4,22 @@
 
 The field observations describe configured projects. The public repository provides the plugin, synthetic fixtures and a local benchmark. Production collectors, accounts, raw conversations and private acceptance records are excluded.
 
+<a id="workflow"></a>
+
+## v1.8.0 · Direct invocation and handoffs
+
+We checked that a fresh Codex CLI 0.153.4 installation using the marketplace manifest listed all 11 skills as enabled. From the repository root, run the offline checks with Python 3.9+. They leave business data untouched.
+
+```sh
+python3 -B tools/test_workflow.py
+python3 -B plugins/agent-team/skills/new-agent/scripts/route.py resume --passed sharpen equip
+python3 -B plugins/agent-team/skills/new-agent/scripts/route.py resume --passed sharpen equip guard --return-to clone
+```
+
+[Seven test groups](../tools/test_workflow.py) cover entry points, files, legacy links, prerequisites, pauses, detours and organizational requirements. Expect `confirm / guard`, then `open / clone`. The helper advises on supplied checkpoints only. It cannot approve work, invoke a model or activate a service.
+
+For an additional conversational test, type `new agent` in an empty workspace. Expect one question if no task was specified. After a sample passes, invoke `$agent-team:guard` directly, leave one check unfinished and resume the role. It should return to the missing check and leave production scheduling off.
+
 ## Can three roles deliver together?
 
 In one local briefing trial, three separate sessions submitted work. A program combined all three submissions and a coordinating session reviewed the result. The figures below summarize one batch with identifying details removed.

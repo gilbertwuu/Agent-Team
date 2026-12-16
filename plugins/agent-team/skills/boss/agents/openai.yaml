@@ -1,4 +1,4 @@
 interface:
   default_prompt: 帮我查看团队工作进度
   display_name: boss
-  short_description: 管理 AI 团队
+  short_description: 核对岗位进度、交付证据、阻塞和待决事项

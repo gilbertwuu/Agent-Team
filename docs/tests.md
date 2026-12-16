@@ -4,6 +4,22 @@
 
 项目实测反映已配置环境里发生过的事。公开仓库提供通用插件、合成样例和本地计时脚本，不包含生产采集器、账号、原始对话或私有验收文件。
 
+<a id="workflow"></a>
+
+## v1.8.0 · 独立调用和任务接续
+
+在空白的 Codex CLI 0.153.4 环境从插件市场清单安装，重新读取技能列表，核对 11 项均已启用。以下命令从仓库根目录运行，需要 Python 3.9+，不联网、不写业务资料。
+
+```sh
+python3 -B tools/test_workflow.py
+python3 -B plugins/agent-team/skills/new-agent/scripts/route.py resume --passed sharpen equip
+python3 -B plugins/agent-team/skills/new-agent/scripts/route.py resume --passed sharpen equip guard --return-to clone
+```
+
+[七组测试](../tools/test_workflow.py)核对入口、目录、旧链接、前置证据、暂停、渠道返回与组织条件。两条示例依次应返回 `confirm / guard` 和 `open / clone`。检查器只根据传入的已核验阶段给出建议。它不会执行审批、调用模型或开通服务。
+
+可在空白工作区另行试用。输入 `new agent`，未指定工作时应只问一个问题。试跑通过后单独调用 `$agent-team:guard`，保留一项未完成的考核，再要求继续搭建。应从缺项接续，正式定时保持关闭。
+
 ## 三个岗位能否一起交付？
 
 一次三平台简报的本地联合验收，先让三个独立会话分别交稿，三稿到齐后自动合稿，再由负责汇总的会话复核。下表是该项目的脱敏记录，仅代表这一批材料。

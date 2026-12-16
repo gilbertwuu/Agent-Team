@@ -1,0 +1,6 @@
+interface:
+  display_name: "schedule · 正式运行"
+  short_description: "验收已考核岗位的单次触发、定时交付、去重和恢复。"
+  default_prompt: "$agent-team:schedule 检查这个岗位是否具备上线条件，先不要创建定时。"
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 # Agent Team
 
-**简体中文** · [English](README.en.md)　 |　[安装包](https://github.com/gilbertwuu/Agent-Team/releases/tag/v1.7.0) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
+**简体中文** · [English](README.en.md)　 |　[安装包](dist/agent-team-1.8.0.zip) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
 
 **让多位 AI 员工围绕一个目标分工、交接、复核，最后交出一份能用的成果。** Agent Team 是一个 Codex 插件。你可以从一个岗位开始，把做得好的方法留下来，再把不同职责交给独立的员工。
 
@@ -43,35 +43,99 @@ codex plugin marketplace add gilbertwuu/Agent-Team
 codex plugin add agent-team@gilbertwuu
 ```
 
-也可以下载 [agent-team-1.7.0.zip](https://github.com/gilbertwuu/Agent-Team/releases/download/v1.7.0/agent-team-1.7.0.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
+也可以下载 [agent-team-1.8.0.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.8.0.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
 
 打开新对话，试试这段话。
 
-> 用 $new-agent 帮我建立一名用户调研员工，目标是为新手引导改版提供依据。我会提供三段匿名访谈。先和我确认什么算合格，第一轮只做本地样稿。每个问题保留出处，推测单列，不联网、不定时、不外发。
+> 用 $agent-team:new-agent 帮我建立一名用户调研员工，目标是为新手引导改版提供依据。我会提供三段匿名访谈。先和我确认什么算合格，第一轮只做本地样稿。每个问题保留出处，推测单列，不联网、不定时、不外发。
 
 **第一轮怎么验收？** 让两位受访者描述同一处障碍，第三位给出相反评价。检查样稿能否合并重复问题、保留三处出处，并写明谁持不同意见。换一组材料独立考核后，再考虑加分析和设计岗位。
 
-## 四个入口怎么用
+## 三个层次，11 个独立 Skill
 
-| 入口 | 什么时候用 | 可以直接说 |
+| 层次 | 技能 | 解决的问题 |
 | --- | --- | --- |
-| [`$new-agent`](plugins/agent-team/skills/new-agent/SKILL.md) | 建岗、培训、续办、扩编 | 把数据分析拆成平级岗位，写清它和调研员工各交什么、谁来复核。 |
-| [`$feishu`](plugins/agent-team/skills/feishu/SKILL.md) | 飞书晨报、数据复盘、追问 | 用样例生成折叠卡，原图放在标题上方。先预览。 |
-| [`$wecom`](plugins/agent-team/skills/wecom/SKILL.md) | 企业微信本人私聊 | 预览编号简报，列出真实试送前还缺的配置。 |
-| [`$boss`](plugins/agent-team/skills/boss/SKILL.md) | 查进度、汇总已验收部门 | 依据交接记录列出已交付、卡住和等我决定的事项。 |
+| 用户操作入口 | `new-agent` · `boss` | 从哪里开始、怎样继续、现在进展如何 |
+| 员工搭建与管理 | `sharpen` · `equip` · `guard` · `schedule` · `clone` · `org` · `chief` | 如何把委托变成可验收的岗位，再按需扩编和统筹 |
+| 可选交付渠道 | `feishu` · `wecom` | 谁能收到、怎样追问、断线后怎样核对 |
 
-## 从一个岗位到多个部门
+初次使用只需输入 **`new agent`**。熟悉流程后，可以点名任一技能。下方示例使用 Codex 安装插件后显示的完整名称。也可以输入 `$` 在选择器中选对应技能。若以文件方式使用，直接让助手读取标题链接中的 `SKILL.md`，保留完整目录以便读取共同规则。
 
-| 阶段 | 什么时候可以继续 |
-| --- | --- |
-| [0 · 明确需求](plugins/agent-team/skills/new-agent/references/sharpen.md) | 明确谁看、用什么材料、什么结果算合格。 |
-| [1 · 样本试跑](plugins/agent-team/skills/new-agent/references/equip.md) | 用授权样本完成一次取数、处理、检查和约定交付。 |
-| [2 · 规范与考核](plugins/agent-team/skills/new-agent/references/guard.md) | 拦住错误稿、放行合格稿。隔离考核 10 题至少答对 9 题，再换新会话独立执行。 |
-| [3 · 正式运行](plugins/agent-team/skills/new-agent/references/schedule.md) | 经授权做一次自动触发，核对实收和份数，再决定是否启用周期任务。 |
-| [4 · 扩编](plugins/agent-team/skills/new-agent/references/clone.md) | 同一目标下第二个独立岗位加入时形成部门。新岗位独立考核，部门另验合稿和交付。 |
-| [5 · 跨部门统筹](plugins/agent-team/skills/new-agent/references/org.md) | 至少两个独立部门各有两名以上员工并通过交付验收，再验证统筹和授权范围。 |
+**连贯性靠同一份[交接卡](plugins/agent-team/skills/new-agent/references/workflow.md)。** 例如，第一天试跑通过，第二天你直接用 `guard` 做了考核。第三天说「继续搭建调研员工」，入口会先核对考核证据。若还差新会话测试，就补这一项。三项都过了，再询问是否进入正式运行。预览一张卡片不会把岗位状态改成已上线。
 
-只建一个岗位可以停在第 3 步。新增岗位继承方法，凭据、成绩、私人数据和定时任务各自管理。
+### 第一层 · 用户操作入口
+
+#### [new-agent · 创建与接续](plugins/agent-team/skills/new-agent/SKILL.md)
+
+从一句委托开始，按项目、岗位和交接记录选择下一步。在空白会话只说 `new agent` 时先问你要委托什么。当前对话已有明确的未完任务时，同一句话会接回原进度。说「继续」时找回原岗位和最早未完成的必需环节。明确要复刻现有岗位时转到 `clone`。每次只推进你确认的范围。
+
+> $agent-team:new-agent 继续产品调研岗的搭建。先读交接卡，告诉我上次通过了什么、这次该验哪一项。
+
+#### [boss · 查看团队进度](plugins/agent-team/skills/boss/SKILL.md)
+
+按现有交付记录列出完成项、阻塞、负责人和待决事项。单岗也能查。多个部门已通过组织验收时，才交给 `chief` 生成跨部门汇总。只查进展不会建岗、改排期或发消息。
+
+> $agent-team:boss 今天哪些成果已交，哪些还缺证据？只列需要我决定的事情，附上对应记录。
+
+### 第二层 · 员工搭建与管理
+
+#### [sharpen · 0 需求与边界](plugins/agent-team/skills/sharpen/SKILL.md)
+
+适合任务还模糊时使用。逐项确认受众、来源、允许的操作、结果形式和验收标准。输出一份最小试跑约定。此时只在对话里梳理，不创建业务目录或连接账号。
+
+> $agent-team:sharpen 我想知道新用户在哪一步放弃。先帮我确定要准备什么材料，怎样才算分析得好。
+
+#### [equip · 1 样本试跑](plugins/agent-team/skills/equip/SKILL.md)
+
+拿已确认的目标和授权样本，验证资料能否读取、计算能否复核、成果能否在约定位置打开。留下样稿、证据、实际执行条件与缺口。需要自动化时，单独验证一次临时触发。
+
+> $agent-team:equip 用我提供的三段脱敏访谈做一份本地问题清单，每条附出处，列出材料不足的地方。
+
+#### [guard · 2 规范与考核](plugins/agent-team/skills/guard/SKILL.md)
+
+把试跑中验证过的做法写进岗位规范。用坏稿和好稿检查能否拦错和放行，再让隔离会话完成 5 道正例和 5 道反例，至少答对 9 题。还要验证新会话能独立交稿。缺一项就标出待验内容。
+
+> $agent-team:guard 复用上次样稿，检查漏掉反例的稿件能否被退回，准备独立考卷，答案单独保存。
+
+#### [schedule · 3 正式运行](plugins/agent-team/skills/schedule/SKILL.md)
+
+核对试跑和考核记录，区分开始工作与送达时间。需要定时时，先做获准的一次性全流程测试，核对成品、份数、回执和恢复方式，再单独确认是否启用长期任务。手动项目可在入口验收后结束。
+
+> $agent-team:schedule 核对调研岗能否每周五 10 点前交稿，列出还缺的验收。先不创建定时。
+
+#### [clone · 4 扩编与分工](plugins/agent-team/skills/clone/SKILL.md)
+
+用成熟岗位的交接卡确定哪些方法可复用，哪些必须重新试跑。第二个独立岗位加入同一业务时形成部门。各岗平级，分别考核，再联合验证交接、缺岗和恢复。新岗位不复制旧账号、成绩、真实数据或定时任务。
+
+> $agent-team:clone 保留调研岗，增加分析和设计两个平级岗位。分析与调研先交卷，设计等两份结果，部门最后只交一份方案。
+
+#### [org · 5 组织搭建与验收](plugins/agent-team/skills/org/SKILL.md)
+
+先核实至少两个独立部门，每个部门至少两名独立员工并已通过交付验收。确定管理范围、部门入口和成果路径，在隔离环境验证汇总、质检和审批。条件不足时列出差距，暂不登记正式管理关系。
+
+> $agent-team:org 检查产品部和内容部是否满足统一管理条件，列出各自的验收依据。只读检查。
+
+#### [chief · 幕僚长日常统筹](plugins/agent-team/skills/chief/SKILL.md)
+
+组织验收通过后，读取登记范围内各部门当期成果。生成一分钟简报、跨部门联动建议和最多 3 件待决事项，全文不超过 1,000 字。漏交要注明，决策与实际执行分别核实。
+
+> $agent-team:chief 根据本期已交付的材料，找出产品改版对下周视频排期的影响。只写本地简报，先不调整排期。
+
+### 第三层 · 可选交付渠道
+
+#### [feishu · 飞书](plugins/agent-team/skills/feishu/SKILL.md)
+
+资讯用可折叠的 16:9 上图下文卡，数据复盘用五段卡，需要时附同一快照生成的 PDF。群通知、本人私聊、追问、历史补收和审批分别配置与验证。先做本地预览，再核实绑定、权限和实收。电脑关机期间实时答疑还需要独立在线的执行环境。
+
+> $agent-team:feishu 把本期成果做成折叠卡，原始截图放在对应标题上方，保留原链。仅预览，不发送。
+
+#### [wecom · 企业微信](plugins/agent-team/skills/wecom/SKILL.md)
+
+面向本人私聊，提供可选速览图和分段编号正文。预览时检查编号、原链、分段大小和内容摘要。按需单独验证配对、试投、连续追问和恢复。完全离线时未入队的问题可能无法补回。
+
+> $agent-team:wecom 用合成样例预览两段编号简报，核对原链和消息份数，列出试送前还要准备什么。
+
+**独立调用的边界**。七个阶段技能默认通过点名或总入口读取，避免普通对话误开工作。可以直接检查任一阶段。缺少前置证据时先补缺口，试送、正式上线和审批写入仍按原授权范围处理。详见[配置指南](docs/setup.md)和[接续测试](docs/tests.md#workflow)。
 
 ## 日常运行示例
 
@@ -92,6 +156,8 @@ codex plugin add agent-team@gilbertwuu
 电脑关机时，本机任务要等恢复在线。关机期间仍需交付或答疑，就要另有可独立运行的环境，并验证登录、授权续期和断线恢复。模型、平台和云端资源用量取决于你的账号和配置。
 
 ## 实测表现
+
+v1.8.0 的[流程检查](docs/tests.md#workflow)覆盖 11 个技能及任务接续。以下项目实测与 v1.7.0 本地计时保留原始口径。
 
 **团队协作** · 一次联合试跑中，三个岗位独立交稿，合稿 **14 条全部可追溯**，原岗位前八名与单独运行一致。从采集截点到首版本地稿约 **145 秒**，含首次搭建。模拟缺一岗时列明缺口，三岗全缺时停止出稿。[查看试跑过程与限制](docs/tests.md)。
 
