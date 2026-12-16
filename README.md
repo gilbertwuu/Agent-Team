@@ -53,89 +53,58 @@ codex plugin add agent-team@gilbertwuu
 
 ## 三个层次，11 个独立 Skill
 
-| 层次 | 技能 | 解决的问题 |
-| --- | --- | --- |
-| 用户操作入口 | `new-agent` · `boss` | 从哪里开始、怎样继续、现在进展如何 |
-| 员工搭建与管理 | `sharpen` · `equip` · `guard` · `schedule` · `clone` · `org` · `chief` | 如何把委托变成可验收的岗位，再按需扩编和统筹 |
-| 可选交付渠道 | `feishu` · `wecom` | 谁能收到、怎样追问、断线后怎样核对 |
-
-初次使用只需输入 **`new agent`**。熟悉流程后，可以点名任一技能。下方示例使用 Codex 安装插件后显示的完整名称。也可以输入 `$` 在选择器中选对应技能。若以文件方式使用，直接让助手读取标题链接中的 `SKILL.md`，保留完整目录以便读取共同规则。
-
-**连贯性靠同一份[交接卡](plugins/agent-team/skills/new-agent/references/workflow.md)。** 例如，第一天试跑通过，第二天你直接用 `guard` 做了考核。第三天说「继续搭建调研员工」，入口会先核对考核证据。若还差新会话测试，就补这一项。三项都过了，再询问是否进入正式运行。预览一张卡片不会把岗位状态改成已上线。
+输入 **`new agent`** 即可创建或接续员工。单独使用某个 Skill 时，复制右侧示例，或在 Codex 输入 `$` 选择技能。点击左侧名称可查看对应的 `SKILL.md`。
 
 ### 第一层 · 用户操作入口
 
-#### [new-agent · 创建与接续](plugins/agent-team/skills/new-agent/SKILL.md)
-
-从一句委托开始，按项目、岗位和交接记录选择下一步。在空白会话只说 `new agent` 时先问你要委托什么。当前对话已有明确的未完任务时，同一句话会接回原进度。说「继续」时找回原岗位和最早未完成的必需环节。明确要复刻现有岗位时转到 `clone`。每次只推进你确认的范围。
-
-> $agent-team:new-agent 继续产品调研岗的搭建。先读交接卡，告诉我上次通过了什么、这次该验哪一项。
-
-#### [boss · 查看团队进度](plugins/agent-team/skills/boss/SKILL.md)
-
-按现有交付记录列出完成项、阻塞、负责人和待决事项。单岗也能查。多个部门已通过组织验收时，才交给 `chief` 生成跨部门汇总。只查进展不会建岗、改排期或发消息。
-
-> $agent-team:boss 今天哪些成果已交，哪些还缺证据？只列需要我决定的事情，附上对应记录。
+| Skill 与用途 | 调用示例 |
+| --- | --- |
+| [new-agent](plugins/agent-team/skills/new-agent/SKILL.md) · 创建或接续员工 | `$agent-team:new-agent 继续搭建调研岗` |
+| [boss](plugins/agent-team/skills/boss/SKILL.md) · 查看进度与待办 | `$agent-team:boss 列出今天待我决定的事项` |
 
 ### 第二层 · 员工搭建与管理
 
-#### [sharpen · 0 需求与边界](plugins/agent-team/skills/sharpen/SKILL.md)
-
-适合任务还模糊时使用。逐项确认受众、来源、允许的操作、结果形式和验收标准。输出一份最小试跑约定。此时只在对话里梳理，不创建业务目录或连接账号。
-
-> $agent-team:sharpen 我想知道新用户在哪一步放弃。先帮我确定要准备什么材料，怎样才算分析得好。
-
-#### [equip · 1 样本试跑](plugins/agent-team/skills/equip/SKILL.md)
-
-拿已确认的目标和授权样本，验证资料能否读取、计算能否复核、成果能否在约定位置打开。留下样稿、证据、实际执行条件与缺口。需要自动化时，单独验证一次临时触发。
-
-> $agent-team:equip 用我提供的三段脱敏访谈做一份本地问题清单，每条附出处，列出材料不足的地方。
-
-#### [guard · 2 规范与考核](plugins/agent-team/skills/guard/SKILL.md)
-
-把试跑中验证过的做法写进岗位规范。用坏稿和好稿检查能否拦错和放行，再让隔离会话完成 5 道正例和 5 道反例，至少答对 9 题。还要验证新会话能独立交稿。缺一项就标出待验内容。
-
-> $agent-team:guard 复用上次样稿，检查漏掉反例的稿件能否被退回，准备独立考卷，答案单独保存。
-
-#### [schedule · 3 正式运行](plugins/agent-team/skills/schedule/SKILL.md)
-
-核对试跑和考核记录，区分开始工作与送达时间。需要定时时，先做获准的一次性全流程测试，核对成品、份数、回执和恢复方式，再单独确认是否启用长期任务。手动项目可在入口验收后结束。
-
-> $agent-team:schedule 核对调研岗能否每周五 10 点前交稿，列出还缺的验收。先不创建定时。
-
-#### [clone · 4 扩编与分工](plugins/agent-team/skills/clone/SKILL.md)
-
-用成熟岗位的交接卡确定哪些方法可复用，哪些必须重新试跑。第二个独立岗位加入同一业务时形成部门。各岗平级，分别考核，再联合验证交接、缺岗和恢复。新岗位不复制旧账号、成绩、真实数据或定时任务。
-
-> $agent-team:clone 保留调研岗，增加分析和设计两个平级岗位。分析与调研先交卷，设计等两份结果，部门最后只交一份方案。
-
-#### [org · 5 组织搭建与验收](plugins/agent-team/skills/org/SKILL.md)
-
-先核实至少两个独立部门，每个部门至少两名独立员工并已通过交付验收。确定管理范围、部门入口和成果路径，在隔离环境验证汇总、质检和审批。条件不足时列出差距，暂不登记正式管理关系。
-
-> $agent-team:org 检查产品部和内容部是否满足统一管理条件，列出各自的验收依据。只读检查。
-
-#### [chief · 幕僚长日常统筹](plugins/agent-team/skills/chief/SKILL.md)
-
-组织验收通过后，读取登记范围内各部门当期成果。生成一分钟简报、跨部门联动建议和最多 3 件待决事项，全文不超过 1,000 字。漏交要注明，决策与实际执行分别核实。
-
-> $agent-team:chief 根据本期已交付的材料，找出产品改版对下周视频排期的影响。只写本地简报，先不调整排期。
+| Skill 与用途 | 调用示例 |
+| --- | --- |
+| [sharpen](plugins/agent-team/skills/sharpen/SKILL.md) · 明确需求与验收标准 | `$agent-team:sharpen 帮我明确调研目标` |
+| [equip](plugins/agent-team/skills/equip/SKILL.md) · 用真实样本试跑 | `$agent-team:equip 用三段访谈试做一份报告` |
+| [guard](plugins/agent-team/skills/guard/SKILL.md) · 制定规范与考核员工 | `$agent-team:guard 检查样稿并设计盲测` |
+| [schedule](plugins/agent-team/skills/schedule/SKILL.md) · 验证交付与定时运行 | `$agent-team:schedule 检查上线条件，暂不开启定时` |
+| [clone](plugins/agent-team/skills/clone/SKILL.md) · 扩编并分配职责 | `$agent-team:clone 为调研岗增加一名分析搭档` |
+| [org](plugins/agent-team/skills/org/SKILL.md) · 搭建并验收跨部门协作 | `$agent-team:org 检查两个部门能否联合交付` |
+| [chief](plugins/agent-team/skills/chief/SKILL.md) · 汇总部门成果与待决事项 | `$agent-team:chief 把各部门的进展汇成一分钟简报` |
 
 ### 第三层 · 可选交付渠道
 
-#### [feishu · 飞书](plugins/agent-team/skills/feishu/SKILL.md)
+| Skill 与用途 | 调用示例 |
+| --- | --- |
+| [feishu](plugins/agent-team/skills/feishu/SKILL.md) · 飞书图文卡片、追问与补收 | `$agent-team:feishu 预览图文晨报，不发送` |
+| [wecom](plugins/agent-team/skills/wecom/SKILL.md) · 企业微信私聊与分段交付 | `$agent-team:wecom 预览分段简报，不发送` |
 
-资讯用可折叠的 16:9 上图下文卡，数据复盘用五段卡，需要时附同一快照生成的 PDF。群通知、本人私聊、追问、历史补收和审批分别配置与验证。先做本地预览，再核实绑定、权限和实收。电脑关机期间实时答疑还需要独立在线的执行环境。
+<details>
+<summary>展开查看 11 个 Skill 的详细功能与完整示例</summary>
 
-> $agent-team:feishu 把本期成果做成折叠卡，原始截图放在对应标题上方，保留原链。仅预览，不发送。
+**连贯性靠同一份[交接卡](plugins/agent-team/skills/new-agent/references/workflow.md)。** 例如，第一天试跑通过，第二天你直接用 `guard` 做了考核。第三天说「继续搭建调研员工」，入口会先核对考核证据。若还差新会话测试，就补这一项。三项都过了，再询问是否进入正式运行。预览一张卡片不会把岗位状态改成已上线。
 
-#### [wecom · 企业微信](plugins/agent-team/skills/wecom/SKILL.md)
-
-面向本人私聊，提供可选速览图和分段编号正文。预览时检查编号、原链、分段大小和内容摘要。按需单独验证配对、试投、连续追问和恢复。完全离线时未入队的问题可能无法补回。
-
-> $agent-team:wecom 用合成样例预览两段编号简报，核对原链和消息份数，列出试送前还要准备什么。
+| Skill | 功能与用法 |
+| --- | --- |
+| [new-agent](plugins/agent-team/skills/new-agent/SKILL.md) | 从一句委托开始，按项目、岗位和交接记录选择下一步。在空白会话只说 `new agent` 时先问你要委托什么。当前对话已有明确的未完任务时，同一句话会接回原进度。说「继续」时找回原岗位和最早未完成的必需环节。明确要复刻现有岗位时转到 `clone`。每次只推进你确认的范围。<br><br>`$agent-team:new-agent 继续产品调研岗的搭建。先读交接卡，告诉我上次通过了什么、这次该验哪一项。` |
+| [boss](plugins/agent-team/skills/boss/SKILL.md) | 按现有交付记录列出完成项、阻塞、负责人和待决事项。单岗也能查。多个部门已通过组织验收时，才交给 `chief` 生成跨部门汇总。只查进展不会建岗、改排期或发消息。<br><br>`$agent-team:boss 今天哪些成果已交，哪些还缺证据？只列需要我决定的事情，附上对应记录。` |
+| [sharpen](plugins/agent-team/skills/sharpen/SKILL.md) | 适合任务还模糊时使用。逐项确认受众、来源、允许的操作、结果形式和验收标准。输出一份最小试跑约定。此时只在对话里梳理，不创建业务目录或连接账号。<br><br>`$agent-team:sharpen 我想知道新用户在哪一步放弃。先帮我确定要准备什么材料，怎样才算分析得好。` |
+| [equip](plugins/agent-team/skills/equip/SKILL.md) | 拿已确认的目标和授权样本，验证资料能否读取、计算能否复核、成果能否在约定位置打开。留下样稿、证据、实际执行条件与缺口。需要自动化时，单独验证一次临时触发。<br><br>`$agent-team:equip 用我提供的三段脱敏访谈做一份本地问题清单，每条附出处，列出材料不足的地方。` |
+| [guard](plugins/agent-team/skills/guard/SKILL.md) | 把试跑中验证过的做法写进岗位规范。用坏稿和好稿检查能否拦错和放行，再让隔离会话完成 5 道正例和 5 道反例，至少答对 9 题。还要验证新会话能独立交稿。缺一项就标出待验内容。<br><br>`$agent-team:guard 复用上次样稿，检查漏掉反例的稿件能否被退回，准备独立考卷，答案单独保存。` |
+| [schedule](plugins/agent-team/skills/schedule/SKILL.md) | 核对试跑和考核记录，区分开始工作与送达时间。需要定时时，先做获准的一次性全流程测试，核对成品、份数、回执和恢复方式，再单独确认是否启用长期任务。手动项目可在入口验收后结束。<br><br>`$agent-team:schedule 核对调研岗能否每周五 10 点前交稿，列出还缺的验收。先不创建定时。` |
+| [clone](plugins/agent-team/skills/clone/SKILL.md) | 用成熟岗位的交接卡确定哪些方法可复用，哪些必须重新试跑。第二个独立岗位加入同一业务时形成部门。各岗平级，分别考核，再联合验证交接、缺岗和恢复。新岗位不复制旧账号、成绩、真实数据或定时任务。<br><br>`$agent-team:clone 保留调研岗，增加分析和设计两个平级岗位。分析与调研先交卷，设计等两份结果，部门最后只交一份方案。` |
+| [org](plugins/agent-team/skills/org/SKILL.md) | 先核实至少两个独立部门，每个部门至少两名独立员工并已通过交付验收。确定管理范围、部门入口和成果路径，在隔离环境验证汇总、质检和审批。条件不足时列出差距，暂不登记正式管理关系。<br><br>`$agent-team:org 检查产品部和内容部是否满足统一管理条件，列出各自的验收依据。只读检查。` |
+| [chief](plugins/agent-team/skills/chief/SKILL.md) | 组织验收通过后，读取登记范围内各部门当期成果。生成一分钟简报、跨部门联动建议和最多 3 件待决事项，全文不超过 1,000 字。漏交要注明，决策与实际执行分别核实。<br><br>`$agent-team:chief 根据本期已交付的材料，找出产品改版对下周视频排期的影响。只写本地简报，先不调整排期。` |
+| [feishu](plugins/agent-team/skills/feishu/SKILL.md) | 资讯用可折叠的 16:9 上图下文卡，数据复盘用五段卡，需要时附同一快照生成的 PDF。群通知、本人私聊、追问、历史补收和审批分别配置与验证。先做本地预览，再核实绑定、权限和实收。电脑关机期间实时答疑还需要独立在线的执行环境。<br><br>`$agent-team:feishu 把本期成果做成折叠卡，原始截图放在对应标题上方，保留原链。仅预览，不发送。` |
+| [wecom](plugins/agent-team/skills/wecom/SKILL.md) | 面向本人私聊，提供可选速览图和分段编号正文。预览时检查编号、原链、分段大小和内容摘要。按需单独验证配对、试投、连续追问和恢复。完全离线时未入队的问题可能无法补回。<br><br>`$agent-team:wecom 用合成样例预览两段编号简报，核对原链和消息份数，列出试送前还要准备什么。` |
 
 **独立调用的边界**。七个阶段技能默认通过点名或总入口读取，避免普通对话误开工作。可以直接检查任一阶段。缺少前置证据时先补缺口，试送、正式上线和审批写入仍按原授权范围处理。详见[配置指南](docs/setup.md)和[接续测试](docs/tests.md#workflow)。
+
+</details>
+
+以文件方式使用时请保留完整目录。试送、启用定时和写入数据需要分别授权。
 
 ## 日常运行示例
 
