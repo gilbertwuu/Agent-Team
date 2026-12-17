@@ -1,6 +1,6 @@
 interface:
   display_name: "collaborate · 同事协作"
-  short_description: "按授权委托已考核的同事，核验回信与唯一结果，保留原岗位接续进度"
+  short_description: "从正式名册按需选人，核验授权、证据和唯一交付，任务结束释放占用"
   default_prompt: "$agent-team:collaborate 检查两位员工能否协作，只列缺口。"
 policy:
   allow_implicit_invocation: false

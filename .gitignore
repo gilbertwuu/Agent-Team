@@ -13,3 +13,5 @@ node_modules/
 .wecom-state/
 departments/
 运行记录/
+
+.agent-team-pool/

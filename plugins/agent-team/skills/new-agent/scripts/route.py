@@ -9,7 +9,7 @@ CHANNELS = ("feishu", "wecom")
 
 def advise(request, passed=(), teams=0, confirmed=False, paused=False, return_to=None):
     """Use only verified, applicable evidence for this role and project."""
-    if request not in ("new", "resume", "boss") + STAGES + CHANNELS:
+    if request not in ("new", "resume", "boss", "delegate") + STAGES + CHANNELS:
         raise ValueError("unknown request")
     done = set(passed)
     if done.difference(STAGES) or teams < 0 or return_to not in (None,) + STAGES:
@@ -18,6 +18,8 @@ def advise(request, passed=(), teams=0, confirmed=False, paused=False, return_to
         return {"action": action, "skill": skill}
     if paused:
         return result("paused")
+    if request == "delegate":
+        return result("inspect", "collaborate")
     if request == "new":
         return result("open", "sharpen")
     if request in CHANNELS:
@@ -47,7 +49,7 @@ def advise(request, passed=(), teams=0, confirmed=False, paused=False, return_to
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("request", choices=("new", "resume", "boss") + STAGES + CHANNELS)
+    parser.add_argument("request", choices=("new", "resume", "boss", "delegate") + STAGES + CHANNELS)
     parser.add_argument("--passed", nargs="*", choices=STAGES, default=[])
     parser.add_argument("--teams", type=int, default=0, help="verified eligible departments")
     parser.add_argument("--confirmed", action="store_true")

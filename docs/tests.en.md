@@ -4,6 +4,10 @@
 
 The field observations describe configured projects. The public repository provides the plugin, synthetic fixtures and a local benchmark. Production collectors, accounts, raw conversations and private acceptance records are excluded.
 
+## v1.11.0 · Staffing
+
+Run `python3 -B -m unittest discover -s tools` from the repository root. The 66 local checks include 12 new synthetic tests for staffing, concurrency, expiry, revocation, ordering, exact draft review and one final result. The event sink is local. These checks do not establish live cloud delivery or uptime.
+
 ## v1.10.0 · Event-driven handoffs
 
 Run `python3 -B -m unittest discover -s tools` from the repository root. The 54 offline checks use synthetic inputs. They cover six-stage routing, eligibility, identity, delivery locks, interrupted notifications, replay, revocation and rejection. The event test starts three separate Python processes. It uses fixture responses and no hosted models.

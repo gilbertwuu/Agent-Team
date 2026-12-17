@@ -1,6 +1,6 @@
 # Agent Team
 
-**简体中文** · [English](README.en.md)　 |　[安装包](dist/agent-team-1.10.0.zip) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
+**简体中文** · [English](README.en.md)　 |　[安装包](dist/agent-team-1.11.0.zip) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
 
 **让多位 AI 员工围绕一个目标分工、交接、复核，最后交出一份能用的成果。** Agent Team 是一个 Codex 插件。你可以从一个岗位开始，把做得好的方法留下来，再把不同职责交给独立的员工。
 
@@ -8,7 +8,9 @@
 
 图里的岗位可以按任务替换。团队可以在同一工作区完成全部协作，**只把成果保存在本地**。需要通知或追问时，再选飞书或企业微信。
 
-**v1.10.0 · 按请求唤醒同事**　调研岗需要数据时主动发单，分析岗回传证据，调研岗拟稿后交回复核。只有发起岗需要设置启动时间。使用[事件适配器](plugins/agent-team/skills/collaborate/events.md)需要接入能验证身份和投递事件的宿主。电脑关机时还需独立在线的运行环境。安装插件不会自动开通服务或订阅。
+**v1.11.0 · 按需调用现有员工**　在 `new agent` 后说明要解决的问题。能独立完成就由一人负责，需要帮助时，从已获准且有空的正式员工中选择够用的最少人选。新增员工由你决定。[员工池配置与示例](docs/setup.md#pool)
+
+**按请求唤醒同事**　调研岗需要数据时主动发单，分析岗回传证据，调研岗拟稿后交回复核。只有发起岗需要设置启动时间。使用[事件适配器](plugins/agent-team/skills/collaborate/events.md)需要接入能验证身份和投递事件的宿主。电脑关机时还需独立在线的运行环境。安装插件不会自动开通服务或订阅。
 
 ## 一件事怎样交给多人完成？
 
@@ -45,7 +47,7 @@ codex plugin marketplace add gilbertwuu/Agent-Team
 codex plugin add agent-team@gilbertwuu
 ```
 
-也可以下载 [agent-team-1.10.0.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.10.0.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
+也可以下载 [agent-team-1.11.0.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.11.0.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
 
 打开新对话，试试这段话。
 
@@ -98,7 +100,7 @@ codex plugin add agent-team@gilbertwuu
 | [guard](plugins/agent-team/skills/guard/SKILL.md) | 把试跑中验证过的做法写进岗位规范。用坏稿和好稿检查能否拦错和放行，再让隔离会话完成 5 道正例和 5 道反例，至少答对 9 题。还要验证新会话能独立交稿。缺一项就标出待验内容。<br><br>`$agent-team:guard 复用上次样稿，检查漏掉反例的稿件能否被退回，准备独立考卷，答案单独保存。` |
 | [schedule](plugins/agent-team/skills/schedule/SKILL.md) | 核对试跑和考核记录，区分开始工作与送达时间。需要定时时，先做获准的一次性全流程测试，核对成品、份数、回执和恢复方式，再单独确认是否启用长期任务。手动项目可在入口验收后结束。<br><br>`$agent-team:schedule 核对调研岗能否每周五 10 点前交稿，列出还缺的验收。先不创建定时。` |
 | [clone](plugins/agent-team/skills/clone/SKILL.md) | 用成熟岗位的交接卡确定哪些方法可复用，哪些必须重新试跑。第二个独立岗位加入同一业务时形成部门。各岗平级，分别考核，再联合验证交接、缺岗和恢复。新岗位不复制旧账号、成绩、真实数据或定时任务。<br><br>`$agent-team:clone 保留调研岗，增加分析和设计两个平级岗位。分析与调研先交卷，设计等两份结果，部门最后只交一份方案。` |
-| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) | 两名考核通过且已授权的员工可以跨部门直接协作。发起岗提出缺口，协作岗回传证据与局限，发起岗拟稿后交回复核。拒绝即停止交付。[事件接入说明](plugins/agent-team/skills/collaborate/events.md)<br><br>`$agent-team:collaborate 请分析岗核对选题证据，收到回信后拟稿并交回复核。只预览。` |
+| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) | 先按能力、授权和忙闲选人。已通过考核的员工可跨部门协作。发起岗提出缺口，协作岗回传证据与局限，发起岗拟稿后交回复核。拒绝即停止交付。[事件接入说明](plugins/agent-team/skills/collaborate/events.md)<br><br>`$agent-team:collaborate 请分析岗核对选题证据，收到回信后拟稿并交回复核。只预览。` |
 | [org](plugins/agent-team/skills/org/SKILL.md) | 先核实至少两个独立部门，每个部门至少两名独立员工并已通过交付验收。确定管理范围、部门入口和成果路径，在隔离环境验证汇总、质检和审批。条件不足时列出差距，暂不登记正式管理关系。<br><br>`$agent-team:org 检查产品部和内容部是否满足统一管理条件，列出各自的验收依据。只读检查。` |
 | [chief](plugins/agent-team/skills/chief/SKILL.md) | 组织验收通过后，读取登记范围内各部门当期成果。生成一分钟简报、跨部门联动建议和最多 3 件待决事项，全文不超过 1,000 字。漏交要注明，决策与实际执行分别核实。<br><br>`$agent-team:chief 根据本期已交付的材料，找出产品改版对下周视频排期的影响。只写本地简报，先不调整排期。` |
 | [feishu](plugins/agent-team/skills/feishu/SKILL.md) | 资讯用可折叠的 16:9 上图下文卡，数据复盘用五段卡，需要时附同一快照生成的 PDF。群通知、本人私聊、追问、历史补收和审批分别配置与验证。先做本地预览，再核实绑定、权限和实收。电脑关机期间实时答疑还需要独立在线的执行环境。<br><br>`$agent-team:feishu 把本期成果做成折叠卡，原始截图放在对应标题上方，保留原链。仅预览，不发送。` |

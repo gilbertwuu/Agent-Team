@@ -2,6 +2,25 @@
 
 [English home](../README.en.md) · [简体中文](setup.md) · [Tests and performance](tests.en.md)
 
+<a id="pool"></a>
+
+## Staffing from the current roster
+
+Try `new agent. Assess whether this topic deserves a video. Use the current team and show a plan only.` With no pending handoff, the bare command asks for the assignment. A pending handoff resumes at the earliest required checkpoint. No stage is skipped by staffing a task.
+
+| Situation | Expected behavior |
+|---|---|
+| The owner already has enough evidence | Work alone. No messages or new seats. |
+| The decision depends on past results | Ask the authorized report owner a specific question. Return the relevant figures, period, report location and limitations. The requester makes one recommendation. |
+| Independent sign-off is required | Reserve a different reviewer. Collect evidence first and verify the exact final draft. |
+| Nobody is available or qualified | Try an eligible alternative, wait or flag the gap. Consider training first. Only the user may approve a hire. |
+
+**Local host integration.** In the trusted workspace run `python3 -B POOL list`, replacing POOL with the path to [pool.py](../plugins/agent-team/skills/collaborate/scripts/pool.py). Listing staff grants no access. The trusted host maintains a private `.agent-team-pool/policy.json` with a members array. For each verified employee supply a stable id, unique address alias, proof from kit.existing_proof, enabled, verified, available, request (permission to initiate), from (allowed senders), skills, scopes (purpose and data version), and until (Unix seconds). Only combine grants that are valid together. Keep the directory out of version control.
+
+Send the same JSON on standard input to `python3 -B POOL plan`, then reserve and open only for an authorized run. For example, use `{"issue":"pilot-01","owner":"editor","scope":"pilot-v1","goal":"Evaluate a pilot","needs":["compare"],"review":null,"ttl":900}`. Supply a separate review capability in review when needed. The host checks identity, source access and the brief. Ping each branch without data, then submit the same goal and prefix input with scope and a newline. Complete evidence branches before the reviewer. Call finish once with issue and decision, or release with issue on cancellation. Close temporary host subscriptions and grants. Keep the original roles, records and schedules. See [the contract](../plugins/agent-team/skills/collaborate/pool.md) and the repository's tools/test_pool.py for an executable fixture.
+
+The local helper has no listener, identity provider or outbound connection. Existing jobs stay unchanged. Cloud events, subscriptions and external delivery require a verified host and separate permission.
+
 Start with a local draft. A team can deliver files without a bot. Enable scheduling or chat only when needed.
 
 ## Installation and requirements

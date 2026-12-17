@@ -22,6 +22,9 @@ def config(base):
     require(not marker.is_symlink() and marker.is_file(), 'session is not configured')
     cfg = json.loads(marker.read_text(encoding='utf-8'))
     require(cfg.get('enabled') is True and cfg.get('mode') == 'local-read-only', 'disabled')
+    if 'pool' in cfg or base.parent.name == '.agent-team-pool':
+        import pool
+        pool.authorize(base, cfg)
     return cfg
 
 def allowed(cfg, src, dst, cap):
@@ -73,6 +76,12 @@ def execute(root,actor,op,key='',arg=None):
                 require(isinstance(arg,dict) and set(arg)=={'to','cap','goal','input','expect','ttl'},'invalid request')
                 require(all(isinstance(v,str) and 0<len(v.strip())<=4000 for k,v in arg.items() if k!='ttl'),'invalid text')
                 require(type(arg['ttl']) is int and 1<=arg['ttl']<=3600,'invalid deadline')
+                if 'pool' in cfg and key==cfg['issue']:
+                    import pool
+                    record=pool.authorize(base,cfg)
+                    pool.ready_for_review(base,record)
+                    task=record['request']
+                    require(arg['goal']==task['goal'] and arg['input'].startswith(task['scope']+'\n'),'outside pool brief')
                 require(allowed(cfg,actor,arg['to'],arg['cap']),'not allowed')
                 work=dict(arg,source=actor)
                 payload=dump(work)

@@ -1,6 +1,6 @@
 # Agent Team
 
-[简体中文](README.md) · **English**　 |　[Download](dist/agent-team-1.10.0.zip) · [Setup](docs/setup.en.md) · [Tests and benchmarks](docs/tests.en.md) · [Source](plugins/agent-team/skills)
+[简体中文](README.md) · **English**　 |　[Download](dist/agent-team-1.11.0.zip) · [Setup](docs/setup.en.md) · [Tests and benchmarks](docs/tests.en.md) · [Source](plugins/agent-team/skills)
 
 **Give several AI agents one goal. Divide the work, pass results between roles, and review the combined output against the original brief.** Agent Team is a Codex plugin. Start with one role, capture what works and add peers when the job calls for different responsibilities.
 
@@ -8,7 +8,9 @@
 
 The roles in the diagram are examples. You can keep the entire workflow in a private workspace and **deliver a local file**. Feishu and WeCom are optional channels for notifications and follow-ups.
 
-**v1.10.0 · Event-driven collaboration**  A researcher can ask an analyst for evidence, use the reply to draft a proposal, and send it back for review. Only the researcher needs a scheduled start. The [event adapter](plugins/agent-team/skills/collaborate/events.md) requires an authenticated host. Working while your computer is off also requires an online runtime. Installing the plugin creates no services or subscriptions.
+**v1.11.0 · Assign work to existing staff**  Describe the outcome after `new agent`. The owner first checks whether they can finish alone. If they need help, the team selects the smallest set of qualified, available colleagues with permission for this task. Only you can approve hiring. [Staffing and setup](docs/setup.en.md#pool)
+
+**Event-driven collaboration**  A researcher can ask an analyst for evidence, use the reply to draft a proposal, and send it back for review. Only the researcher needs a scheduled start. The [event adapter](plugins/agent-team/skills/collaborate/events.md) requires an authenticated host. Working while your computer is off also requires an online runtime. Installing the plugin creates no services or subscriptions.
 
 ## How do several agents finish one job?
 
@@ -45,7 +47,7 @@ codex plugin marketplace add gilbertwuu/Agent-Team
 codex plugin add agent-team@gilbertwuu
 ```
 
-Alternatively, unpack [agent-team-1.10.0.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.10.0.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
+Alternatively, unpack [agent-team-1.11.0.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.11.0.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
 
 Try this in a new conversation.
 
@@ -98,7 +100,7 @@ Type **`new agent`** to start or resume a role. To use one skill directly, copy 
 | [guard](plugins/agent-team/skills/guard/SKILL.md) | Turn the validated workflow into role instructions. Check rejection of a flawed draft and acceptance of a good one. A blind assessment uses five positive and five negative examples with a 9/10 threshold. A fresh session must also deliver independently. Record any missing check.<br><br>`$agent-team:guard Check whether a draft that omits counterexamples gets rejected. Prepare a blind test and keep its answer key separate.` |
 | [schedule](plugins/agent-team/skills/schedule/SKILL.md) | Check trial and assessment records. Distinguish start time from delivery time. For scheduled work, authorize a one-time run, check the output, count, receipts and recovery plan, then decide separately on recurrence. Manual work can stop after verifying the entry point.<br><br>`$agent-team:schedule Review readiness to deliver by 10 a.m. every Friday. List missing checks without creating a schedule.` |
 | [clone](plugins/agent-team/skills/clone/SKILL.md) | Review a proven role's handoff to identify reusable methods and new work. A second independent role with the same goal forms a department. Assess each peer, then test handoffs, missing submissions and recovery together. Credentials, prior scores, private data and schedules stay with the original project.<br><br>`$agent-team:clone Keep Research. Add Analysis and Design as peers. Design should wait for both inputs. Deliver one proposal for the department.` |
-| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) | An authorized worker can request help across departments without a management layer. The peer returns evidence and limitations. The owner drafts the decision and the peer reviews it. A rejection blocks delivery. [Host setup](plugins/agent-team/skills/collaborate/events.md)<br><br>`$agent-team:collaborate Ask the analyst to check the evidence behind this draft. Preview only.` |
+| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) | Match staff by capability, permission and availability. Colleagues can work across departments directly. The peer returns evidence and limitations. The owner drafts the decision and the peer reviews it. A rejection blocks delivery. [Host setup](plugins/agent-team/skills/collaborate/events.md)<br><br>`$agent-team:collaborate Ask the analyst to check the evidence behind this draft. Preview only.` |
 | [org](plugins/agent-team/skills/org/SKILL.md) | Check for at least two independent departments, each with two or more independent roles and verified deliveries. Define the management scope, departmental entry points and output locations. Rehearse reporting, quality checks and approvals in isolation. If prerequisites are missing, report gaps before registering a live scope.<br><br>`$agent-team:org Check whether Product and Content qualify for joint coordination. Cite the acceptance records. Read only.` |
 | [chief](plugins/agent-team/skills/chief/SKILL.md) | After organizational acceptance, review current deliveries from registered departments. Produce a one-minute briefing, cross-team implications and up to three decisions within the 1,000-character brief limit. Flag missing submissions and verify execution separately from decisions.<br><br>`$agent-team:chief How would this week's redesign affect next week's video plan? Write a local brief and leave the schedule untouched.` |
 | [feishu](plugins/agent-team/skills/feishu/SKILL.md) | Build a collapsible digest with 16:9 images above headlines or a five-section analytics card with an optional PDF from the same snapshot. Configure group notifications, private chat, Q&A, history recovery and approvals separately. Preview locally before checking binding, permissions and receipt. Live replies while your computer is off require an independent online runtime.<br><br>`$agent-team:feishu Preview a collapsible digest. Put original screenshots above the matching headlines and retain source links. Do not send.` |
