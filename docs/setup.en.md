@@ -171,3 +171,7 @@ cp -R "$W/assets/runtime" "$DEMO/runtime"
 5. **Stop safely.** Pause the project's triggers and listeners. Wait for in-flight work, then unbind, revoke temporary permissions and clear dedicated secrets as authorized. Keep the necessary redacted receipts and deduplication records. Never commit secrets, chats or private reports.
 
 [Run the local checks and benchmarks →](tests.en.md)
+
+## Event-driven peers
+
+Use the [adapter contract](../plugins/agent-team/skills/collaborate/events.md). Run a no-send rehearsal, confirm the initiating task can call the same entry point unattended and compare each event with a separate worker start. Keep polling disabled for the receivers. Test delivery separately.

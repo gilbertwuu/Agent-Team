@@ -5,7 +5,8 @@ import re
 import unittest
 from pathlib import Path
 
-P = Path(__file__).resolve().parents[1] / "plugins" / "agent-team"
+P = Path(__file__).resolve().parents[1]
+if not (P / "skills").is_dir(): P = P / "plugins" / "agent-team"
 S = P / "skills"
 spec = importlib.util.spec_from_file_location("route", S / "new-agent/scripts/route.py")
 route = importlib.util.module_from_spec(spec)
@@ -13,7 +14,7 @@ spec.loader.exec_module(route)
 A = route.advise
 CORE = ("sharpen", "equip", "guard", "schedule")
 STAGES = CORE + ("clone", "org", "chief")
-ALL = STAGES + ("new-agent", "boss", "feishu", "wecom")
+ALL = STAGES + ("new-agent", "boss", "feishu", "wecom", "collaborate")
 
 
 class TestPackage(unittest.TestCase):
@@ -23,7 +24,7 @@ class TestPackage(unittest.TestCase):
             text = (S / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---\nname: " + name + "\n"))
             self.assertIn("references/workflow.md)", text)
-            if name in STAGES:
+            if name in STAGES or name == "collaborate":
                 settings = (S / name / "agents/openai.yaml").read_text(encoding="utf-8")
                 self.assertIn("allow_implicit_invocation: false", settings)
 

@@ -4,6 +4,12 @@
 
 The field observations describe configured projects. The public repository provides the plugin, synthetic fixtures and a local benchmark. Production collectors, accounts, raw conversations and private acceptance records are excluded.
 
+## v1.10.0 · Event-driven handoffs
+
+Run `python3 -B -m unittest discover -s tools` from the repository root. The 54 offline checks use synthetic inputs. They cover six-stage routing, eligibility, identity, delivery locks, interrupted notifications, replay, revocation and rejection. The event test starts three separate Python processes. It uses fixture responses and no hosted models.
+
+A separate private deployment ran a power-off trial. Its first attempt could not access the configured entry point. After an adapter change, the initiator started 4 minutes 18 seconds late. The three event-to-start delays were 6.26, 9.91 and 16.53 seconds. The recipient confirmed one card before the computer restarted. This is a single field observation on a separately configured host. The public package contains no private data, hosting or delivery credentials.
+
 <a id="workflow"></a>
 
 ## v1.8.0 · Direct invocation and handoffs
