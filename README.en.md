@@ -1,12 +1,14 @@
 # Agent Team
 
-[简体中文](README.md) · **English**　 |　[Download](dist/agent-team-1.11.0.zip) · [Setup](docs/setup.en.md) · [Tests and benchmarks](docs/tests.en.md) · [Source](plugins/agent-team/skills)
+[简体中文](README.md) · **English**　 |　[Download](dist/agent-team-1.11.1.zip) · [Setup](docs/setup.en.md) · [Tests and benchmarks](docs/tests.en.md) · [Source](plugins/agent-team/skills)
 
 **Give several AI agents one goal. Divide the work, pass results between roles, and review the combined output against the original brief.** Agent Team is a Codex plugin. Start with one role, capture what works and add peers when the job calls for different responsibilities.
 
 ![One goal leads to coordinated research, analysis and design. The team reviews the combined work and returns gaps for revision before delivering a local file or a message.](docs/architecture.en.svg)
 
 The roles in the diagram are examples. You can keep the entire workflow in a private workspace and **deliver a local file**. Feishu and WeCom are optional channels for notifications and follow-ups.
+
+**v1.11.1 · Guided stages and native prompts**  New staff onboarding starts at Step 0, shows the current stage, and asks one decision at a time using the host's native input controls when available. Text fallback is reserved for unavailable or failed controls.
 
 **v1.11.0 · Assign work to existing staff**  Describe the outcome after `new agent`. The owner first checks whether they can finish alone. If they need help, the team selects the smallest set of qualified, available colleagues with permission for this task. Only you can approve hiring. [Staffing and setup](docs/setup.en.md#pool)
 
@@ -47,7 +49,7 @@ codex plugin marketplace add gilbertwuu/Agent-Team
 codex plugin add agent-team@gilbertwuu
 ```
 
-Alternatively, unpack [agent-team-1.11.0.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.11.0.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
+Alternatively, unpack [agent-team-1.11.1.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.11.1.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
 
 Try this in a new conversation.
 

@@ -13,7 +13,7 @@
     "capabilities": []
   },
   "name": "agent-team",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "从一项重复工作开始，分步测试执行和交付，培训并考核 AI 员工，按需扩编、统筹团队或接入飞书与企业微信。",
   "author": {
     "name": "Gilbert"

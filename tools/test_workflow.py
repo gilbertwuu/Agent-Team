@@ -56,6 +56,22 @@ class TestPackage(unittest.TestCase):
         for name in STAGES:
             self.assertIn("../" + name + "/SKILL.md", entry)
 
+    def test_stage_and_native_prompt_contract(self):
+        common = (S / "new-agent/references/workflow.md").read_text(encoding="utf-8")
+        entry = (S / "new-agent/SKILL.md").read_text(encoding="utf-8")
+        sharpen = (S / "sharpen/SKILL.md").read_text(encoding="utf-8")
+        for i in range(6):
+            self.assertIn(f"第 {i} 步 ·", common)
+        self.assertIn("新建员工无论是否已描述具体工作，都必须先进入第 0 步", entry)
+        self.assertIn("先调用可用且适合该题的原生提问工具", common)
+        self.assertIn("工具成功呈现后不在正文重复题目或选项", common)
+        self.assertIn("只有当前模式确实没有适合的原生控件，或实际调用明确失败时", common)
+        self.assertIn("只有用户明确同意该次转换才推进", common)
+        self.assertIn("不运行脚本或业务、外部工具；原生提问控件可以调用", common)
+        self.assertIn("第 0 步 · 明确需求与验收标准", sharpen)
+        self.assertIn("成功呈现后不再在正文重复", sharpen)
+        self.assertIn("关闭、取消或超时都不表示同意", sharpen)
+
     def test_new_and_resume(self):
         self.assertEqual(A("new", passed=CORE), dict(action="open", skill="sharpen"))
         for i, target in enumerate(CORE):
