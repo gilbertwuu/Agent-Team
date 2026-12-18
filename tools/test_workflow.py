@@ -89,6 +89,20 @@ class TestPackage(unittest.TestCase):
         self.assertGreaterEqual(len(question["options"]), 2)
         self.assertTrue(question["free_text_placeholder"])
 
+    def test_choice_modes(self):
+        common = (S / "new-agent/references/workflow.md").read_text(encoding="utf-8")
+        for path in ("new-agent/SKILL.md", "new-agent/references/workflow.md", "sharpen/SKILL.md"):
+            with self.subTest(path=path):
+                text = (S / path).read_text(encoding="utf-8")
+                self.assertIn("默认用 `single_select`", text)
+                self.assertIn("`multi_select`", text)
+        self.assertIn("不再要求点击“提交”或重复确认", common)
+        self.assertIn("选一种来源策略用单选", common)
+        self.assertIn("勾选要同时跟踪的多个账号用多选", common)
+        sharpen = (S / "sharpen/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("主要面向哪一类人群", sharpen)
+        self.assertNotIn("用一道多选题确认同类候选来源", sharpen)
+
     def test_new_and_resume(self):
         self.assertEqual(A("new", passed=CORE), dict(action="open", skill="sharpen"))
         for i, target in enumerate(CORE):
