@@ -63,14 +63,31 @@ class TestPackage(unittest.TestCase):
         for i in range(6):
             self.assertIn(f"第 {i} 步 ·", common)
         self.assertIn("新建员工无论是否已描述具体工作，都必须先进入第 0 步", entry)
-        self.assertIn("先调用可用且适合该题的原生提问工具", common)
-        self.assertIn("工具成功呈现后不在正文重复题目或选项", common)
-        self.assertIn("只有当前模式确实没有适合的原生控件，或实际调用明确失败时", common)
+        self.assertIn("ChatGPT 首选 `ask_user_input` 原生组件", common)
+        self.assertIn("原生组件或弹窗呈现后不在正文重复题目或选项", common)
+        self.assertIn("没有适合且能持久等待的控件", common)
         self.assertIn("只有用户明确同意该次转换才推进", common)
         self.assertIn("不运行脚本或业务、外部工具；原生提问控件可以调用", common)
         self.assertIn("第 0 步 · 明确需求与验收标准", sharpen)
         self.assertIn("成功呈现后不再在正文重复", sharpen)
         self.assertIn("关闭、取消或超时都不表示同意", sharpen)
+
+    def test_persistent_chatgpt_controls(self):
+        common = (S / "new-agent/references/workflow.md").read_text(encoding="utf-8")
+        entry = (S / "new-agent/SKILL.md").read_text(encoding="utf-8")
+        sharpen = (S / "sharpen/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("组件必须是最终答复的最后一项，渲染后立即结束本轮", common)
+        self.assertIn("不使用会在当前轮结束时消失的临时异步弹窗", common)
+        self.assertIn("用户提交会在后续对话返回明确回答", common)
+        self.assertIn("真正的开放填空题直接在正文问一道题，不硬凑选项", common)
+        self.assertIn("阻塞式 `request_user_input`", common)
+        self.assertIn("首选最终答复中的 `ask_user_input`", entry)
+        self.assertIn("组件渲染后立即结束本轮", sharpen)
+        sample = common.split("\ue202", 1)[1].split("\ue201", 1)[0]
+        question = json.loads(sample)["ask_user_input"]["questions"][0]
+        self.assertEqual(question["type"], "single_select")
+        self.assertGreaterEqual(len(question["options"]), 2)
+        self.assertTrue(question["free_text_placeholder"])
 
     def test_new_and_resume(self):
         self.assertEqual(A("new", passed=CORE), dict(action="open", skill="sharpen"))
