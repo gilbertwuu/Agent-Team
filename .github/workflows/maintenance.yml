@@ -1,0 +1,110 @@
+name: Issue maintenance
+on:
+  issues:
+    types: [opened, reopened, edited]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/maintenance/**'
+      - '.github/workflows/maintenance.yml'
+
+permissions: {}
+concurrency:
+  group: issue-maintenance-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    if: github.repository_id == '1494728827' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check policy, test fixtures and repository baseline
+        run: |
+          /usr/bin/python3 -c 'import PIL' || (sudo apt-get update -qq && sudo apt-get install -y python3-pil)
+          /usr/bin/python3 -B .github/maintenance/test_handoff.py
+          /usr/bin/python3 -B .github/maintenance/verify.py baseline
+  probe:
+    if: github.repository_id == '1494728827' && github.ref == 'refs/heads/main' && github.event_name != 'issues'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Read-only desk readiness
+        env:
+          ISSUE_DESK: ${{ secrets.AGENT_TEAM_ISSUES }}
+        run: python3 -B .github/maintenance/work.py probe
+  intake:
+    if: >-
+      github.repository_id == '1494728827' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'issues' && github.event.issue.state == 'open' &&
+      github.event.issue.user.type == 'User'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      fix: ${{ steps.triage.outputs.fix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: triage
+        name: Triage and await independent signoff
+        env:
+          ISSUE_DESK: ${{ secrets.AGENT_TEAM_ISSUES }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/maintenance/work.py receive
+  test_patch:
+    needs: [intake, regression]
+    if: needs.intake.outputs.fix != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      tested: ${{ steps.check.outputs.tested }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: check
+        name: Reproduce the failure and independently test the exact change
+        env:
+          FIX: ${{ needs.intake.outputs.fix }}
+        run: |
+          /usr/bin/python3 -c 'import PIL' || (sudo apt-get update -qq && sudo apt-get install -y python3-pil)
+          /usr/bin/python3 -B .github/maintenance/verify.py candidate
+  submit:
+    needs: [intake, test_patch]
+    if: needs.test_patch.outputs.tested != '' && needs.test_patch.outputs.tested == needs.intake.outputs.fix
+    concurrency:
+      group: agent-team-issue-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Recheck, create scoped PR, merge and verify closure
+        env:
+          VERIFIED_FIX: ${{ needs.test_patch.outputs.tested }}
+          ISSUE_DESK: ${{ secrets.AGENT_TEAM_ISSUES }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/maintenance/work.py publish
