@@ -1,4 +1,4 @@
 interface:
-  display_name: "Agent Team · 企业微信"
+  display_name: "Employees · 企业微信"
   short_description: "为 AI 员工配置企业微信云端晨报、本人私聊答疑、定时交付与断线排查"
   default_prompt: "用 $wecom 检查当前团队的企业微信私聊交付条件，先离线演练，不发送消息。"

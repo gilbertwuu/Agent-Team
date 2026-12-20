@@ -1,4 +1,4 @@
-"""Agent Team 1.4.0 · 指定公司工作区建岗、同步与只读核对。仅用标准库。"""
+"""Employees 1.4.0 · 指定公司工作区建岗、同步与只读核对。仅用标准库。"""
 import argparse
 import json
 import os

@@ -1,4 +1,4 @@
-# Configuring Agent Team
+# Configuring Employees
 
 [English home](../README.en.md) · [简体中文](setup.md) · [Tests and performance](tests.en.md)
 

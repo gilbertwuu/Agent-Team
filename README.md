@@ -1,12 +1,14 @@
-# Agent Team
+# Employees
 
-**简体中文** · [English](README.en.md)　 |　[安装包](dist/agent-team-1.14.1.zip) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
+**简体中文** · [English](README.en.md)　 |　[安装包](dist/employees-1.14.2.zip) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
 
-**让多位 AI 员工围绕一个目标分工、交接、复核，最后交出一份能用的成果。** Agent Team 是一个 Codex 插件。你可以从一个岗位开始，把做得好的方法留下来，再把不同职责交给独立的员工。
+**让多位 AI 员工围绕一个目标分工、交接、复核，最后交出一份能用的成果。** Employees 是一个 Codex 插件。你可以从一个岗位开始，把做得好的方法留下来，再把不同职责交给独立的员工。
 
 ![从共同目标到交付。图中以调研、分析、设计为例，团队汇总并按最初标准验收，需要时退回修改，最终成果可以直接保存在本地。](docs/architecture.svg)
 
 图里的岗位可以按任务替换。团队可以在同一工作区完成全部协作，**只把成果保存在本地**。需要通知或追问时，再选飞书或企业微信。
+
+**v1.14.2 · 更名为 Employees**　插件标识仍为 `agent-team`，原有安装命令和 `$agent-team:collaborate` 等技能命令保持不变。
 
 **v1.14.1 · 飞书群内多轮自主协作**　你只需 @ 一位负责人。每位员工先判断能否独立完成，需要帮助时再查找合适的同事。在已授权的群里，你能看到每次委托、回信和追问，最后由负责人统一答复一次。[配置与旧岗升级](docs/setup.md#team) · [验收范围](docs/tests.md#team)
 
@@ -53,7 +55,7 @@ codex plugin marketplace add gilbertwuu/Agent-Team
 codex plugin add agent-team@gilbertwuu
 ```
 
-也可以下载 [agent-team-1.14.1.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.14.1.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
+也可以下载 [employees-1.14.2.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/employees-1.14.2.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
 
 打开新对话，试试这段话。
 

@@ -1,6 +1,6 @@
 {
   "name": "gilbertwuu",
-  "interface": { "displayName": "Gilbert · Agent Team" },
+  "interface": { "displayName": "Gilbert · Employees" },
   "plugins": [
     {
       "name": "agent-team",

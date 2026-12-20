@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1060" height="676" viewBox="0 0 1060 676" role="img" aria-labelledby="title desc">
-<title id="title">Agent Team · How roles work together</title>
+<title id="title">Employees · How roles work together</title>
 <desc id="desc">Roles work toward one goal. The team reviews contributions and returns incomplete work for revision before delivery.</desc>
 <style>
 text {font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
@@ -10,7 +10,7 @@ text {font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Mi
 <path d="M48 47H51Q55 47 58 55T65 63H70M48 63H51Q55 63 58 55T65 47H70" fill="none" stroke="#87f0c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
 <circle cx="70" cy="47" r="3.5" fill="#87f0c4"/>
 <circle cx="70" cy="63" r="3.5" fill="#87f0c4"/>
-<text x="98" y="65" font-size="31" font-weight="750" fill="#102c39" class="">Agent Team</text>
+<text x="98" y="65" font-size="31" font-weight="750" fill="#102c39" class="">Employees</text>
 <text x="309" y="63" font-size="27" font-weight="650" fill="#102c39" class="">Multiple AI agents, one shared goal</text>
 <rect x="36" y="104" width="988" height="88" rx="16" fill="#102c39" stroke="none" stroke-width="1.5"/>
 <circle cx="84" cy="148" r="21" fill="#87f0c4"/>

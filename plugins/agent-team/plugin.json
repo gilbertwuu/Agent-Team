@@ -13,12 +13,12 @@
           "帮我为 AI 员工接入飞书"
         ],
         "developerName": "Gilbert",
-        "displayName": "Agent Team",
+        "displayName": "Employees",
         "longDescription": "从一项重复工作开始，分步测试执行和交付，培训并考核 AI 员工，按需扩编、统筹团队或接入飞书与企业微信。",
         "shortDescription": "创建 AI 员工、管理团队，配置飞书与企业微信交付"
       }
     }
   },
   "name": "agent-team",
-  "version": "1.14.1"
+  "version": "1.14.2"
 }

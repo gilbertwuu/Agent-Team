@@ -1,4 +1,4 @@
-# Agent Team 配置指南
+# Employees 配置指南
 
 [中文首页](../README.md) · [English](setup.en.md) · [测试与性能](tests.md)
 
