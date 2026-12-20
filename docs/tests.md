@@ -88,7 +88,7 @@ python3 -B plugins/agent-team/skills/new-agent/scripts/route.py resume --passed 
 python3 -B tools/benchmark.py
 ```
 
-[脚本](../tools/benchmark.py) · [本次原始数据](benchmark.json) · [被测插件 v1.7.0](https://github.com/gilbertwuu/Agent-Team/tree/v1.7.0/plugins/agent-team)
+[脚本](../tools/benchmark.py) · [本次原始数据](benchmark.json) · [被测插件 v1.7.0](https://github.com/gilbertwuu/Employees/tree/v1.7.0/plugins/agent-team)
 
 环境为 macOS 26.7.2、Apple M5 Pro、Python 3.14.0、Node.js 22.23.2。四条命令依次交替执行，每项先预热 3 次，再记录 30 次。每次启动新进程，计时覆盖进程启动、读取输入、处理和接收标准输出。准备目录、验证输出和计算统计量在计时外。中位数取排序后第 15、16 项均值，P95 取第 29 项。
 

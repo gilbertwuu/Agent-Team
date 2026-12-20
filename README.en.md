@@ -51,11 +51,11 @@ These are workflow examples. The plugin ships without project-specific collector
 Run these commands in a Codex CLI with plugin support. The installation was tested with `0.153.4`.
 
 ```sh
-codex plugin marketplace add gilbertwuu/Agent-Team
+codex plugin marketplace add gilbertwuu/Employees
 codex plugin add agent-team@gilbertwuu
 ```
 
-Alternatively, unpack [employees-1.14.2.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/employees-1.14.2.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
+Alternatively, unpack [employees-1.14.2.zip](https://raw.githubusercontent.com/gilbertwuu/Employees/main/dist/employees-1.14.2.zip) intact and ask a file-capable assistant to read `skills/new-agent/SKILL.md`. Use a separate private workspace. See the [setup guide](docs/setup.en.md). The bundled instructions, sample copy and some generated filenames are in Chinese. You can ask for the work product in English.
 
 Try this in a new conversation.
 

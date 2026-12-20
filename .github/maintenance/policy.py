@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-REPO = "gilbertwuu/Agent-Team"
+REPO = "gilbertwuu/Employees"
 ROOT = Path(__file__).resolve().parents[2]
 CARDS = "plugins/agent-team/skills/feishu/scripts/feishu_cards.py"
 DOCS = ("README.md", "README.en.md", "docs/setup.md", "docs/setup.en.md",

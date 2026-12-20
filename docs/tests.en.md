@@ -88,7 +88,7 @@ From the repository root, run the following command. It needs no network, accoun
 python3 -B tools/benchmark.py
 ```
 
-[Script](../tools/benchmark.py) · [Raw samples](benchmark.json) · [Plugin under test, v1.7.0](https://github.com/gilbertwuu/Agent-Team/tree/v1.7.0/plugins/agent-team)
+[Script](../tools/benchmark.py) · [Raw samples](benchmark.json) · [Plugin under test, v1.7.0](https://github.com/gilbertwuu/Employees/tree/v1.7.0/plugins/agent-team)
 
 The test machine ran macOS 26.7.2 on an Apple M5 Pro with Python 3.14.0 and Node.js 22.23.2. The four commands run in rotating order for three warm-up rounds followed by 30 measured rounds. Each invocation starts a fresh process. Timing includes startup, input reads, computation and capturing stdout. Workspace creation, validation and statistics are outside the timer. The median averages sorted samples 15 and 16. Nearest-rank P95 uses sample 29.
 

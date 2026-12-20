@@ -51,11 +51,11 @@
 在支持插件命令的 Codex CLI 中运行。安装方式已用 `0.153.4` 验证。
 
 ```sh
-codex plugin marketplace add gilbertwuu/Agent-Team
+codex plugin marketplace add gilbertwuu/Employees
 codex plugin add agent-team@gilbertwuu
 ```
 
-也可以下载 [employees-1.14.2.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/employees-1.14.2.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
+也可以下载 [employees-1.14.2.zip](https://raw.githubusercontent.com/gilbertwuu/Employees/main/dist/employees-1.14.2.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
 
 打开新对话，试试这段话。
 
