@@ -4,6 +4,24 @@
 
 The field observations describe configured projects. The public repository provides the plugin, synthetic fixtures and a local benchmark. Production collectors, accounts, raw conversations and private acceptance records are excluded.
 
+<a id="team"></a>
+
+## v1.14.1 · Public handoffs
+
+One authorized Feishu run on the 1.14.0 engine recorded five decisions and one successful directory lookup. Seven delivery receipts covered three parallel requests, three replies and one final answer. This verifies a single parallel round. An isolated run used a real model with simulated delivery to check onward delegation. Live multi-hop delivery remains unverified. Version 1.14.1 adds regression coverage and clarifies the instructions without changing that engine.
+
+Run these checks from the repository root in the [configured environment](setup.en.md#team). The local suites use synthetic fixtures and simulated delivery.
+
+```sh
+python3 -B -m unittest discover -s tools
+(
+  cd plugins/agent-team/skills/collaborate/tests || exit 1
+  for suite in collaboration.py network_test.py employee_rules_test.py migration.py; do
+    python3 -B "$suite" || exit 1
+  done
+)
+```
+
 ## v1.11.0 · Staffing
 
 Run `python3 -B -m unittest discover -s tools` from the repository root. The 66 local checks include 12 new synthetic tests for staffing, concurrency, expiry, revocation, ordering, exact draft review and one final result. The event sink is local. These checks do not establish live cloud delivery or uptime.

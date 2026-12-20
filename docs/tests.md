@@ -4,6 +4,24 @@
 
 项目实测反映已配置环境里发生过的事。公开仓库提供通用插件、合成样例和本地计时脚本，不包含生产采集器、账号、原始对话或私有验收文件。
 
+<a id="team"></a>
+
+## v1.14.1 · 群内公开协作
+
+一次已授权的飞书实测使用 1.14.0 引擎，共有五次判断、一次成功的协作目录查询。七条送达回执对应三次并行委托、三次回信和一次最终答复。这次实测覆盖一轮并行协作。接单人继续委托另用真实模型和模拟发送做了隔离验证，多轮转交的真实飞书送达仍待验证。1.14.1 补充回归测试和说明，沿用该引擎。
+
+按[运行要求](setup.md#team)配置后，在仓库根目录执行以下命令。本地测试使用合成样本和模拟发送。
+
+```sh
+python3 -B -m unittest discover -s tools
+(
+  cd plugins/agent-team/skills/collaborate/tests || exit 1
+  for suite in collaboration.py network_test.py employee_rules_test.py migration.py; do
+    python3 -B "$suite" || exit 1
+  done
+)
+```
+
 ## v1.11.0 · 员工池
 
 仓库根目录运行 `python3 -B -m unittest discover -s tools`。共 66 项，新增 12 项使用合成名册，验证最少人选、并发占用、失效与撤权、先取证再复核、原稿核对和唯一结果。通知在本地模拟，不证明真实云端送达或长期在线。

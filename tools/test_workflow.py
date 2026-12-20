@@ -26,7 +26,8 @@ class TestPackage(unittest.TestCase):
             self.assertIn("references/workflow.md)", text)
             if name in STAGES or name == "collaborate":
                 settings = (S / name / "agents/openai.yaml").read_text(encoding="utf-8")
-                self.assertIn("allow_implicit_invocation: false", settings)
+                expected = "true" if name == "collaborate" else "false"
+                self.assertIn(f"allow_implicit_invocation: {expected}", settings)
 
     def test_links_and_redirects(self):
         for path in S.rglob("*.md"):

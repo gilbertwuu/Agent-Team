@@ -1,12 +1,14 @@
 # Agent Team
 
-**简体中文** · [English](README.en.md)　 |　[安装包](dist/agent-team-1.11.3.zip) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
+**简体中文** · [English](README.en.md)　 |　[安装包](dist/agent-team-1.14.1.zip) · [配置指南](docs/setup.md) · [实测与复现](docs/tests.md) · [技能源码](plugins/agent-team/skills)
 
 **让多位 AI 员工围绕一个目标分工、交接、复核，最后交出一份能用的成果。** Agent Team 是一个 Codex 插件。你可以从一个岗位开始，把做得好的方法留下来，再把不同职责交给独立的员工。
 
 ![从共同目标到交付。图中以调研、分析、设计为例，团队汇总并按最初标准验收，需要时退回修改，最终成果可以直接保存在本地。](docs/architecture.svg)
 
 图里的岗位可以按任务替换。团队可以在同一工作区完成全部协作，**只把成果保存在本地**。需要通知或追问时，再选飞书或企业微信。
+
+**v1.14.1 · 飞书群内多轮自主协作**　你只需 @ 一位负责人。每位员工先判断能否独立完成，需要帮助时再查找合适的同事。在已授权的群里，你能看到每次委托、回信和追问，最后由负责人统一答复一次。[配置与旧岗升级](docs/setup.md#team) · [验收范围](docs/tests.md#team)
 
 **v1.11.3 · 默认单选**　选择主要用途、核心受众或首选方案时，ChatGPT 使用原生单选。支持快捷作答的客户端可直接点击选项或按数字键。确需同时选择多项时，题目会标明“可多选”。
 
@@ -51,7 +53,7 @@ codex plugin marketplace add gilbertwuu/Agent-Team
 codex plugin add agent-team@gilbertwuu
 ```
 
-也可以下载 [agent-team-1.11.3.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.11.3.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
+也可以下载 [agent-team-1.14.1.zip](https://raw.githubusercontent.com/gilbertwuu/Agent-Team/main/dist/agent-team-1.14.1.zip)，完整解压，让能读文件的助手打开 `skills/new-agent/SKILL.md`。在另一个私有文件夹里开展业务。详见[安装与目录说明](docs/setup.md)。
 
 打开新对话，试试这段话。
 
@@ -79,7 +81,7 @@ codex plugin add agent-team@gilbertwuu
 | [guard](plugins/agent-team/skills/guard/SKILL.md) · 制定规范与考核员工 | `$agent-team:guard 检查样稿并设计盲测` |
 | [schedule](plugins/agent-team/skills/schedule/SKILL.md) · 验证交付与定时运行 | `$agent-team:schedule 检查上线条件，暂不开启定时` |
 | [clone](plugins/agent-team/skills/clone/SKILL.md) · 扩编并分配职责 | `$agent-team:clone 为调研岗增加一名分析搭档` |
-| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) · 主动向同事发单、回传证据、独立复核 | `$agent-team:collaborate 请分析岗核对选题证据，收到回信后拟稿并交回复核。只预览。` |
+| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) · 按需找同事、转交新问题、核对回信 | `$agent-team:collaborate 请分析岗核对选题证据，收到回信后拟稿并交回复核。只预览。` |
 | [org](plugins/agent-team/skills/org/SKILL.md) · 搭建并验收跨部门协作 | `$agent-team:org 检查两个部门能否联合交付` |
 | [chief](plugins/agent-team/skills/chief/SKILL.md) · 汇总部门成果与待决事项 | `$agent-team:chief 把各部门的进展汇成一分钟简报` |
 
@@ -104,7 +106,7 @@ codex plugin add agent-team@gilbertwuu
 | [guard](plugins/agent-team/skills/guard/SKILL.md) | 把试跑中验证过的做法写进岗位规范。用坏稿和好稿检查能否拦错和放行，再让隔离会话完成 5 道正例和 5 道反例，至少答对 9 题。还要验证新会话能独立交稿。缺一项就标出待验内容。<br><br>`$agent-team:guard 复用上次样稿，检查漏掉反例的稿件能否被退回，准备独立考卷，答案单独保存。` |
 | [schedule](plugins/agent-team/skills/schedule/SKILL.md) | 核对试跑和考核记录，区分开始工作与送达时间。需要定时时，先做获准的一次性全流程测试，核对成品、份数、回执和恢复方式，再单独确认是否启用长期任务。手动项目可在入口验收后结束。<br><br>`$agent-team:schedule 核对调研岗能否每周五 10 点前交稿，列出还缺的验收。先不创建定时。` |
 | [clone](plugins/agent-team/skills/clone/SKILL.md) | 用成熟岗位的交接卡确定哪些方法可复用，哪些必须重新试跑。第二个独立岗位加入同一业务时形成部门。各岗平级，分别考核，再联合验证交接、缺岗和恢复。新岗位不复制旧账号、成绩、真实数据或定时任务。<br><br>`$agent-team:clone 保留调研岗，增加分析和设计两个平级岗位。分析与调研先交卷，设计等两份结果，部门最后只交一份方案。` |
-| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) | 先按能力、授权和忙闲选人。已通过考核的员工可跨部门协作。发起岗提出缺口，协作岗回传证据与局限，发起岗拟稿后交回复核。拒绝即停止交付。[事件接入说明](plugins/agent-team/skills/collaborate/events.md)<br><br>`$agent-team:collaborate 请分析岗核对选题证据，收到回信后拟稿并交回复核。只预览。` |
+| [collaborate](plugins/agent-team/skills/collaborate/SKILL.md) | 按能力和授权选择同事，可并行提问、追问或继续委托。原负责人核对证据后统一交付。[群内交接](docs/setup.md#team)<br><br>`$agent-team:collaborate 请分析岗核对选题证据，收到回信后拟稿并交回复核。只预览。` |
 | [org](plugins/agent-team/skills/org/SKILL.md) | 先核实至少两个独立部门，每个部门至少两名独立员工并已通过交付验收。确定管理范围、部门入口和成果路径，在隔离环境验证汇总、质检和审批。条件不足时列出差距，暂不登记正式管理关系。<br><br>`$agent-team:org 检查产品部和内容部是否满足统一管理条件，列出各自的验收依据。只读检查。` |
 | [chief](plugins/agent-team/skills/chief/SKILL.md) | 组织验收通过后，读取登记范围内各部门当期成果。生成一分钟简报、跨部门联动建议和最多 3 件待决事项，全文不超过 1,000 字。漏交要注明，决策与实际执行分别核实。<br><br>`$agent-team:chief 根据本期已交付的材料，找出产品改版对下周视频排期的影响。只写本地简报，先不调整排期。` |
 | [feishu](plugins/agent-team/skills/feishu/SKILL.md) | 资讯用可折叠的 16:9 上图下文卡，数据复盘用五段卡，需要时附同一快照生成的 PDF。群通知、本人私聊、追问、历史补收和审批分别配置与验证。先做本地预览，再核实绑定、权限和实收。电脑关机期间实时答疑还需要独立在线的执行环境。<br><br>`$agent-team:feishu 把本期成果做成折叠卡，原始截图放在对应标题上方，保留原链。仅预览，不发送。` |

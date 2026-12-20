@@ -9,13 +9,17 @@ import tempfile
 import unicodedata
 from urllib.parse import quote, unquote
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'new-agent/scripts'))
+import employee_rules as handbook
+sys.path.pop(0)
+
 INDEX, LIST = '00 组织结构.md', '部门名册.json'
 SHARED = ['公共能力', '汇总与质检']
 DOCS = {'工作规范.md': '职责与交付标准', '交接卡.md': '当前阶段与证据'}
 BEGIN, END = '<!-- agent-team:begin -->', '<!-- agent-team:end -->'
 FORMAT = 'agent-team/1'
 IGNORE = {'.git', '.venv', '__pycache__', 'node_modules'}
-RESERVED = set(SHARED) | {INDEX, LIST, '部门工作规范.md', 'company', 'departments', 'employees', '多平台试跑', '考核','运行记录','config','scripts','output','memory'}
+RESERVED = set(SHARED) | {'协作资料','协作配置.json', INDEX, LIST, '部门工作规范.md', 'company', 'departments', 'employees', '多平台试跑', '考核','运行记录','config','scripts','output','memory'}
 
 def require(ok, message):
     if not ok:
@@ -182,11 +186,23 @@ def plan(root, args):
         for r in args.role:
             if r in m['岗位']:
                 continue
+            files[root/handbook.NAME] = handbook.draft(root).encode()
             p = d/r
             require(not os.path.lexists(p), f'同名入口已存在 {p}')
             folders.update([p,p/'考核',p/'运行记录'])
             for doc, title in DOCS.items():
                 fresh(p/doc, f'# {r} · {title}\n\n待按实际情况填写。尚无验收结论。\n')
+            # Only fresh roles receive a template. No live grants or inherited sources.
+            path = Path(__file__).resolve().parents[2]/'collaborate/templates/employee.json'
+            card = load(path)
+            require(card.get('format')=='collaborate/1' and not card['accept']
+                    and not card['materials'] and card['until']==0, '协作模板缺失或已授权')
+            card.update(department=n, role=r, id=n+'/'+r)
+            fresh(p/'协作配置.json', encoded(card).decode())
+            folders.add(p/'协作资料')
+            fresh(p/'协作入口.md','# 多轮协作 · new-agent:collaborate\n\n先读 [员工基础工作规范](../../../基础工作规范.md) 和本岗工作规范。本岗已配备团队协作模板。待考核、授权和身份绑定。由宿主选择同一版本的团队程序，禁止直接复制他岗渠道。\n')
+            files[p/'交接卡.md'] += ('\n遵循 [员工基础工作规范](../../../基础工作规范.md)，按需使用 new-agent:collaborate。群聊先核实身份、群、权限和收发回执。'
+                '见 [协作配置](协作配置.json)。授权、考核、接单与恢复待验，尚未入池。\n').encode()
             m['岗位'].append(r)
         if previous<2<=len(m['岗位']):
             folders.update(d/t for t in SHARED)
@@ -195,6 +211,8 @@ def plan(root, args):
             m['组织状态'] = state(m['岗位'])
             m['公共目录'] = SHARED if len(m['岗位'])>=2 else []
             files[d/LIST] = encoded(m)
+    if os.path.lexists(root/handbook.NAME):
+        handbook.read_checked(root/handbook.NAME)
     inspect(root, depts)
     org = root/'company'
     scope = org/'管理范围.json'

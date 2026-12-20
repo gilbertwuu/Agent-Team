@@ -55,6 +55,14 @@ def working(directory):
         for field in ('skills', 'scopes', 'from'):
             check(isinstance(row[field], list) and all(map(label, row[field])), 'bad grant')
         try:
+            if row.get('runtime')=='new-agent:collaborate':
+                if 'basics_digest' in row:
+                    basic=child(directory.parent,'基础工作规范.md')
+                    if basic.stat().st_nlink!=1 or hashlib.sha256(basic.read_bytes()).hexdigest()!=row['basics_digest']:
+                        continue
+                profile=child(actor(child(base,person[0]),person[1]),'协作配置.json')
+                if hashlib.sha256(profile.read_bytes()).hexdigest()!=row['profile_digest']:
+                    continue
             if existing_proof(child(base, person[0]), person[1], proof['evidence']) != proof:
                 continue
         except (ValueError, KeyError, OSError):
@@ -76,6 +84,9 @@ def normalize(req):
 def match(req, members, occupied):
     """Minimum distinct helpers. A dedicated reviewer cannot also produce evidence."""
     owner, scope, review = req['owner'], req['scope'], req['review']
+    # Additional consultation rights must not extend a pre-existing business workflow.
+    members = {k: ({**v, **v['legacy_grants']} if scope in v.get('legacy_grants',{}).get('scopes',[]) else v)
+               for k,v in members.items()}
     if owner not in members or scope not in members[owner]['scopes'] or members[owner].get('request') is not True:
         return dict(state='blocked', reason='owner or scope not authorized')
     if not req['needs'] and review is None:

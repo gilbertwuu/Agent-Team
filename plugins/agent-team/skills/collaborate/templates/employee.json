@@ -1,0 +1,17 @@
+{
+  "format": "collaborate/1",
+  "department": "",
+  "role": "",
+  "id": "",
+  "runtime": "new-agent:collaborate",
+  "scope": "",
+  "request": true,
+  "skills": [],
+  "accept": [],
+  "materials": [],
+  "max_age_hours": 24,
+  "rounds": 3,
+  "per_skill": 2,
+  "minutes": 18,
+  "until": 0
+}

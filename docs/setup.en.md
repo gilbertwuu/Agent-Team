@@ -2,6 +2,16 @@
 
 [English home](../README.en.md) · [简体中文](setup.md) · [Tests and performance](tests.en.md)
 
+<a id="team"></a>
+
+## Multi-round collaboration in a Feishu group
+
+1. New and cloned roles read the [shared rules](../plugins/agent-team/skills/new-agent/references/employee-basics.md) and their own role instructions before deciding whether to call `collaborate`. Assess each role and grant permissions separately. For existing roles, follow the [migration and rollback guide](../plugins/agent-team/skills/collaborate/migration.md). Inspect, rehearse in isolation and switch only when idle.
+2. Use a trusted local host with file locking on macOS or Linux, Python 3.10+, the MCP Python SDK with FastMCP and an authenticated Codex CLI. Follow the [runtime guide](../plugins/agent-team/skills/collaborate/runtime.md). The public command is `$agent-team:collaborate`. Both packages use the stable internal card identifier `new-agent:collaborate`.
+3. Connect the [group publisher](../plugins/agent-team/skills/feishu/public.md) to your authenticated host. Verify identities, group membership, access to sources and delivery receipts per role. Mention one owner in the authorized group. Check that handoffs are visible as they happen and only the owner replies to the original question. Installing the plugin does not connect a bot, change scheduled jobs or enable private chats.
+
+The roster example below also supports the older mailbox workflow. Route each group task through a single entry point.
+
 <a id="pool"></a>
 
 ## Staffing from the current roster

@@ -2,6 +2,16 @@
 
 [中文首页](../README.md) · [English](setup.en.md) · [测试与性能](tests.md)
 
+<a id="team"></a>
+
+## 飞书群内多轮自主协作
+
+1. 新建和复制的岗位先读[公司基础工作规范](../plugins/agent-team/skills/new-agent/references/employee-basics.md)和本岗规范，再判断是否调用 `collaborate`。逐岗考核、授权。老员工按[迁移与回退指南](../plugins/agent-team/skills/collaborate/migration.md)先盘点、隔离演练，再趁空闲切换。
+2. 在支持文件锁的 macOS 或 Linux 上，按[运行说明](../plugins/agent-team/skills/collaborate/runtime.md)配置可信宿主、Python 3.10+、含 FastMCP 的 MCP Python SDK 和已登录的 Codex CLI。公开版命令为 `$agent-team:collaborate`，两种发行包的员工卡共用内部标识 `new-agent:collaborate`。
+3. 给可信宿主接入[飞书群发布器](../plugins/agent-team/skills/feishu/public.md)，逐岗核对身份、入群、资料授权和送达回执。在授权群里 @ 一位负责人，检查每次交接是否实时可见、原问题是否仅由负责人答复一次。安装插件不会自动连接机器人、改变定时任务或启用私聊。
+
+下方名册示例也适用于原有信箱流程。同一群任务只走一个入口。
+
 <a id="pool"></a>
 
 ## 从正式员工中按需分工
